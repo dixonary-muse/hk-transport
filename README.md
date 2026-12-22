@@ -15,6 +15,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 - 可按「最快到站」或「最快步行到站」排序，支援交通工具篩選同 300m–2km 搜尋範圍
 - 到站時間每 45 秒自動更新
 - **中英文介面**切換，地圖標籤跟隨所揀語言
+- **字體大小**小／中／大切換，選擇會記住
 
 - **Auto-locates** and searches nearby stops; or tap "Change place" to pick any spot on the map
 - Covers **buses** (KMB/LWB, Citybus, NLB), **green minibuses**, **ferries**, all **10 MTR heavy-rail lines** and **Light Rail**
@@ -23,6 +24,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 - Sort by fastest arrival or fastest walk; filter by mode; 300m–2km search radius
 - Arrival times refresh automatically every 45 seconds
 - **Chinese / English** interface toggle; map labels follow the chosen language
+- **Font size** small / medium / large toggle, remembered
 
 ## 限制 · Limitations
 
