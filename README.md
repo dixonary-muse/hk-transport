@@ -39,3 +39,5 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 檔案結構：`index.html` + `assets/style.css` + `assets/app.js` + `assets/images/`，瀏覽器會平行載入，經 GitHub Pages 發布，純瀏覽器運行。地圖程式庫喺 `assets/map/`，開地圖揀位先載入。站點目錄首次載入約 1.7MB（gzip），之後喺瀏覽器快取 24 小時。
 
 File structure: `index.html` + `assets/style.css` + `assets/app.js` + `assets/images/`, loaded in parallel by the browser. Hosted on GitHub Pages, running entirely in the browser. The map library lives in `assets/map/` and loads only when the map picker opens. The stop catalogue is about 1.7MB gzipped on first load, then cached in the browser for 24 hours.
+
+> Published `assets/app.js` and `assets/style.css` are minified for faster loading. 發布版 JS/CSS 已 minify，載入更快。
