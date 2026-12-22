@@ -157,3 +157,19 @@
   .spin{animation:spin 1s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (max-width:30rem){ .btn .btn-label{display:none} .btn{padding:0 .75rem} }
+
+/* Font size: small / medium / large (root rem scale) */
+html[data-font-size="small"]{font-size:14px}
+html[data-font-size="medium"]{font-size:16px}
+html[data-font-size="large"]{font-size:19px}
+.font-size-control{position:fixed;right:12px;z-index:999;
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;overflow:hidden;border-radius:999px;
+  border:1px solid var(--border,var(--line,#c9d5e4));
+  background:var(--surface,var(--panel,#ffffff));
+  box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.font-size-control button{border:0;background:transparent;cursor:pointer;
+  min-width:2.75rem;min-height:2.75rem;padding:0 .6rem;font:inherit;
+  font-size:.9375rem;font-weight:700;color:var(--dim,var(--muted,#5c6d66))}
+.font-size-control button[aria-pressed="true"]{
+  background:var(--accent,var(--teal,#0b7a6e));color:var(--on-accent,#ffffff)}
