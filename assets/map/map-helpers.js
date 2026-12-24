@@ -1,1 +1,225 @@
-var MapHelpers=(()=>{var f=Object.defineProperty,$=Object.getOwnPropertyDescriptor,w=Object.getOwnPropertyNames,b=Object.prototype.hasOwnProperty,M=(e,t)=>{for(var r in t)f(e,r,{get:t[r],enumerable:!0})},S=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of w(t))!b.call(e,a)&&a!==r&&f(e,a,{get:()=>t[a],enumerable:!(n=$(t,a))||n.enumerable});return e},P=e=>S(f({},"__esModule",{value:!0}),e),h={};M(h,{buildStaticMapUrl:()=>j,heatmapOverlay:()=>T,mapsDirectionsUrl:()=>E,mapsSearchUrl:()=>U,mountChoropleth:()=>z,mountMap:()=>m,mountPlaceListMap:()=>L});var O="https://external.xx.fbcdn.net/static_map.php";function j(e){const t=new URLSearchParams;return t.set("v","2067"),t.set("ccb","4-4"),t.set("center",`${e.center[0]},${e.center[1]}`),t.set("zoom",String(e.zoom)),t.set("size",`${e.width??400}x${e.height??400}`),e.scale!=null&&t.set("scale",String(e.scale)),e.format&&t.set("format",e.format),e.theme&&t.set("theme",e.theme),e.language&&t.set("language",e.language),e.region&&t.set("region",e.region),t.set("show_attribution","1"),t.set("_nc_client_caller","Muse_Artifact"),t.set("_nc_client_id","artifact_static"),e.markers?.length&&t.set("markers",e.markers.map(r=>[...r.scale&&r.scale!==1?[`scale:${r.scale}`]:[],`${r.position[0]},${r.position[1]}`].join("|")).join("|")),`${O}?${t.toString()}`}function y(e){const t=[],r=(n,a)=>{const l=a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");return new RegExp(`(^|[^a-z0-9])${l}([^a-z0-9]|$)`,"i").test(n)};for(const n of[e.venue||e.label,e.address,e.locality,e.region,e.country]){const a=(n||"").trim();a&&(r(t.join(", "),a)||t.push(a))}return t.join(", ")}function _(e){const t=(e.venue||e.label||"").trim(),r=!!(e.address&&e.address.trim()||e.locality&&e.locality.trim());return t&&r?y(e):typeof e.lat=="number"&&typeof e.lng=="number"?`${e.lat},${e.lng}`:y(e)}function C(e){return/^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(e.trim())}function k(e){const t=e.trim();return C(t)?t:encodeURIComponent(t)}function v(e,t){const r=Object.entries(t).filter(n=>!!n[1]).map(([n,a])=>`${encodeURIComponent(n)}=${k(a)}`).join("&");return`${e}?${r}`}function U(e){const t=_(e);return t?v("https://www.google.com/maps/search/",{api:"1",query:t}):null}function E(e,t={}){const r=_(e);return r?v("https://www.google.com/maps/dir/",{api:"1",destination:r,origin:t.origin?`${t.origin.lat},${t.origin.lng}`:void 0,travelmode:t.travelmode}):null}function m(e,t,r){const{supported:n}=globalThis.HatchMaps.isMetaMapSupported();return n?globalThis.HatchMaps.mountMap(e,{...t,clientId:"artifact_web",onFatalError:r}):(r(),null)}function L(e,t,r){const{rows:n,selectedClass:a="map-selected",...l}=t,p=(i,s)=>{n.forEach((u,g)=>u.classList.toggle(a,g===i)),s&&i!==null&&n[i].scrollIntoView({block:"nearest"})},c=m(e,{...l,marker:(i,s,u)=>`<div class="pin${u?" pin--on":""}">${s+1}</div>`,onSelectPlace:i=>p(i,!0)},r);return c===null?null:(n.forEach((i,s)=>{i.addEventListener("click",()=>{c.selectPlace(s),p(s,!1)})}),c)}function T(e,t,r,n=20){return{id:e,data:t,layers:[{id:`${e}-density`,type:"heatmap",source:e,paint:{"heatmap-radius":n,"heatmap-color":["interpolate",["linear"],["heatmap-density"],...r]}}]}}async function z(e,t,r){const{boundaryUrl:n,rows:a,featureKey:l,rowKey:p,valueKey:c,colorStops:i,outlineColor:s,missingLabel:u="no data",tooltip:g,...I}=t,{supported:x}=globalThis.HatchMaps.isMetaMapSupported();if(!x)return r(),null;let d;try{const o=await fetch(n);if(!o.ok)throw new Error(`Boundary fetch failed: ${o.status}`);d=await o.json()}catch{return r(),null}const A=new Map(a.map(o=>[o[p],o[c]]));for(const o of d.features)o.properties.value=A.get(o.properties[l])??null;return m(e,{...I,baseStyle:"grayscale",tooltip:g??(o=>`${o.properties.name}: ${o.properties.value??u}`),overlays:[{id:"regions",data:d,layers:[{id:"regions-fill",type:"fill",source:"regions",filter:["!=",["get","value"],null],paint:{"fill-color":["interpolate",["linear"],["get","value"],...i],"fill-opacity":.45}},{id:"regions-outline",type:"line",source:"regions",paint:{"line-color":s,"line-width":1}}]}]},r)}return P(h)})();
+var MapHelpers = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // ../scripts/map_helpers.mjs
+  var map_helpers_exports = {};
+  __export(map_helpers_exports, {
+    buildStaticMapUrl: () => buildStaticMapUrl,
+    heatmapOverlay: () => heatmapOverlay,
+    mapsDirectionsUrl: () => mapsDirectionsUrl,
+    mapsSearchUrl: () => mapsSearchUrl,
+    mountChoropleth: () => mountChoropleth,
+    mountMap: () => mountMap,
+    mountPlaceListMap: () => mountPlaceListMap
+  });
+  var STATIC_MAP_BASE = "https://external.xx.fbcdn.net/static_map.php";
+  function buildStaticMapUrl(opts) {
+    const params = new URLSearchParams();
+    params.set("v", "2067");
+    params.set("ccb", "4-4");
+    params.set("center", `${opts.center[0]},${opts.center[1]}`);
+    params.set("zoom", String(opts.zoom));
+    params.set("size", `${opts.width ?? 400}x${opts.height ?? 400}`);
+    if (opts.scale != null) params.set("scale", String(opts.scale));
+    if (opts.format) params.set("format", opts.format);
+    if (opts.theme) params.set("theme", opts.theme);
+    if (opts.language) params.set("language", opts.language);
+    if (opts.region) params.set("region", opts.region);
+    params.set("show_attribution", "1");
+    params.set("_nc_client_caller", "Muse_Artifact");
+    params.set("_nc_client_id", "artifact_static");
+    if (opts.markers?.length) {
+      params.set("markers", opts.markers.map((m) => [
+        ...m.scale && m.scale !== 1 ? [`scale:${m.scale}`] : [],
+        `${m.position[0]},${m.position[1]}`
+      ].join("|")).join("|"));
+    }
+    return `${STATIC_MAP_BASE}?${params.toString()}`;
+  }
+  function placeQuery(place) {
+    const parts = [];
+    const alreadySaid = (haystack, needle) => {
+      const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(haystack);
+    };
+    for (const raw of [
+      place.venue || place.label,
+      place.address,
+      place.locality,
+      place.region,
+      place.country
+    ]) {
+      const value = (raw || "").trim();
+      if (!value) continue;
+      if (alreadySaid(parts.join(", "), value)) continue;
+      parts.push(value);
+    }
+    return parts.join(", ");
+  }
+  function placeTarget(place) {
+    const name = (place.venue || place.label || "").trim();
+    const hasLocator = Boolean(
+      place.address && place.address.trim() || place.locality && place.locality.trim()
+    );
+    if (name && hasLocator) return placeQuery(place);
+    if (typeof place.lat === "number" && typeof place.lng === "number") {
+      return `${place.lat},${place.lng}`;
+    }
+    return placeQuery(place);
+  }
+  function isCoordinatePair(value) {
+    return /^-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?$/.test(value.trim());
+  }
+  function encodeMapsValue(value) {
+    const trimmed = value.trim();
+    if (isCoordinatePair(trimmed)) return trimmed;
+    return encodeURIComponent(trimmed);
+  }
+  function mapsUrl(base, params) {
+    const query = Object.entries(params).filter((entry) => Boolean(entry[1])).map(([key, value]) => `${encodeURIComponent(key)}=${encodeMapsValue(value)}`).join("&");
+    return `${base}?${query}`;
+  }
+  function mapsSearchUrl(place) {
+    const query = placeTarget(place);
+    if (!query) return null;
+    return mapsUrl("https://www.google.com/maps/search/", {
+      api: "1",
+      query
+    });
+  }
+  function mapsDirectionsUrl(destination, options = {}) {
+    const destinationValue = placeTarget(destination);
+    if (!destinationValue) return null;
+    return mapsUrl("https://www.google.com/maps/dir/", {
+      api: "1",
+      destination: destinationValue,
+      origin: options.origin ? `${options.origin.lat},${options.origin.lng}` : void 0,
+      travelmode: options.travelmode
+    });
+  }
+  function mountMap(container, options, onUnavailable) {
+    const { supported } = globalThis.HatchMaps.isMetaMapSupported();
+    if (!supported) {
+      onUnavailable();
+      return null;
+    }
+    return globalThis.HatchMaps.mountMap(container, {
+      ...options,
+      clientId: "artifact_web",
+      onFatalError: onUnavailable
+    });
+  }
+  function mountPlaceListMap(container, options, onUnavailable) {
+    const { rows, selectedClass = "map-selected", ...mapOptions } = options;
+    const highlight = (index, scroll) => {
+      rows.forEach((row, i) => row.classList.toggle(selectedClass, i === index));
+      if (scroll && index !== null) {
+        rows[index].scrollIntoView({ block: "nearest" });
+      }
+    };
+    const map = mountMap(container, {
+      ...mapOptions,
+      marker: (_place, index, selected) => `<div class="pin${selected ? " pin--on" : ""}">${index + 1}</div>`,
+      onSelectPlace: (index) => highlight(index, true)
+    }, onUnavailable);
+    if (map === null) return null;
+    rows.forEach((row, index) => {
+      row.addEventListener("click", () => {
+        map.selectPlace(index);
+        highlight(index, false);
+      });
+    });
+    return map;
+  }
+  function heatmapOverlay(id, data, colorStops, radius = 20) {
+    return {
+      id,
+      data,
+      layers: [{
+        id: `${id}-density`,
+        type: "heatmap",
+        source: id,
+        paint: {
+          "heatmap-radius": radius,
+          "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], ...colorStops]
+        }
+      }]
+    };
+  }
+  async function mountChoropleth(container, options, onUnavailable) {
+    const {
+      boundaryUrl,
+      rows,
+      featureKey,
+      rowKey,
+      valueKey,
+      colorStops,
+      outlineColor,
+      missingLabel = "no data",
+      tooltip,
+      ...mapOptions
+    } = options;
+    const { supported } = globalThis.HatchMaps.isMetaMapSupported();
+    if (!supported) {
+      onUnavailable();
+      return null;
+    }
+    let geometry;
+    try {
+      const response = await fetch(boundaryUrl);
+      if (!response.ok) throw new Error(`Boundary fetch failed: ${response.status}`);
+      geometry = await response.json();
+    } catch {
+      onUnavailable();
+      return null;
+    }
+    const values = new Map(rows.map((row) => [row[rowKey], row[valueKey]]));
+    for (const feature of geometry.features) {
+      feature.properties.value = values.get(feature.properties[featureKey]) ?? null;
+    }
+    return mountMap(container, {
+      ...mapOptions,
+      baseStyle: "grayscale",
+      tooltip: tooltip ?? ((feature) => `${feature.properties.name}: ${feature.properties.value ?? missingLabel}`),
+      overlays: [{
+        id: "regions",
+        data: geometry,
+        layers: [
+          {
+            id: "regions-fill",
+            type: "fill",
+            source: "regions",
+            filter: ["!=", ["get", "value"], null],
+            paint: {
+              "fill-color": ["interpolate", ["linear"], ["get", "value"], ...colorStops],
+              "fill-opacity": 0.45
+            }
+          },
+          {
+            id: "regions-outline",
+            type: "line",
+            source: "regions",
+            paint: { "line-color": outlineColor, "line-width": 1 }
+          }
+        ]
+      }]
+    }, onUnavailable);
+  }
+  return __toCommonJS(map_helpers_exports);
+})();
