@@ -3,7 +3,7 @@
     --bg:#f4f7fa; --surface:#ffffff; --surface-alt:#eaf0f7;
     --text:#0b1f3a; --dim:#5b6b7f; --border:#d8e1ec;
     --accent:#0b1f3a; --on-accent:#ffffff;
-    --bus:#d7263d; --minibus:#1e9e5a; --ferry:#1477c9; --mtr:#a6192e;
+    --bus:#d7263d; --minibus:#1e9e5a; --ferry:#1477c9; --mtr:#a6192e; --tram:#0a7a42;
     --catch:#14713c; --catch-bg:#e2f4e8;
     --tight:#9a6200; --tight-bg:#fdf0d3;
     --miss:#b3261e; --miss-bg:#fbe7e5;
@@ -15,7 +15,7 @@
       --bg:#0a1420; --surface:#12202f; --surface-alt:#1a2c3f;
       --text:#eef4fa; --dim:#9db1c4; --border:#26394d;
       --accent:#e8f1fa; --on-accent:#0b1f3a;
-      --bus:#ff5a70; --minibus:#3ecf82; --ferry:#4aa8ec; --mtr:#e85d75;
+      --bus:#ff5a70; --minibus:#3ecf82; --ferry:#4aa8ec; --mtr:#e85d75; --tram:#2fbf71;
       --catch:#5fd68f; --catch-bg:#123324;
       --tight:#f2c14e; --tight-bg:#3a2f10;
       --miss:#ff8a80; --miss-bg:#3d1a17;
@@ -191,3 +191,47 @@ html[data-font-size="large"]{font-size:19px}
   font-size:.9375rem;font-weight:700;color:var(--dim,var(--muted,#5c6d66))}
 .font-size-control button[aria-pressed="true"]{
   background:var(--accent,var(--teal,#0b7a6e));color:var(--on-accent,#ffffff)}
+
+/* Favourites, leave-now, fares, destination search, map view */
+.star-btn{border:0;background:none;padding:.125rem;margin-left:.375rem;vertical-align:middle;
+  color:var(--dim);min-height:0;line-height:0;border-radius:999px}
+.star-btn.active{color:#e8a100}
+.star-btn.active svg{fill:#e8a100}
+.badge-fav{background:#e8a100}
+.favourites{margin-top:1rem}
+.favourites h2{font-size:1rem;margin:0;color:#b97e00}
+.favourites ul.cards{margin-top:.5rem}
+.fare{margin-left:.5rem;font-size:.8125rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
+.last-bus{margin-left:.5rem;font-size:.6875rem;font-weight:800;color:var(--miss);
+  border:1px solid var(--miss);border-radius:999px;padding:.0625rem .4375rem;white-space:nowrap}
+.route-meta{display:flex;flex-wrap:wrap;gap:.375rem;margin:.25rem 0 0}
+.leave-in{font-size:.8125rem;font-weight:800;color:var(--catch);background:var(--catch-bg);
+  border-radius:999px;padding:.125rem .5rem;font-variant-numeric:tabular-nums}
+.leave-in.now{color:#fff;background:var(--miss)}
+.dest-match{font-size:.8125rem;font-weight:600;color:var(--ferry)}
+.service-ended{font-size:.8125rem;font-weight:600;color:var(--tight)}
+.dest-row{margin-top:.75rem}
+.dest-search{position:relative;flex:1;min-width:10rem}
+.dest-search input{width:100%;border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text);padding:0 2.5rem 0 1rem;font-size:.9375rem}
+.dest-clear{position:absolute;right:.25rem;top:50%;transform:translateY(-50%);
+  border:0;background:none;color:var(--dim);font-size:1.25rem;line-height:1;
+  min-height:0;padding:.375rem .5rem}
+.results-map-wrap{position:relative;margin-top:1rem}
+.results-map{height:26rem;border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--border);background:var(--surface-alt)}
+.result-pin{width:1rem;height:1rem;border-radius:999px;border:2px solid #fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.result-pin.selected{width:1.375rem;height:1.375rem}
+.user-pin{background:#1477c9}
+.map-popup{position:absolute;left:.75rem;right:.75rem;bottom:.75rem;z-index:6;
+  display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;
+  background:var(--surface);color:var(--text);border:1px solid var(--border);
+  border-radius:var(--radius);padding:.75rem;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.map-popup[hidden]{display:none}
+.map-popup-meta{font-size:.8125rem;color:var(--dim)}
+.map-popup .btn{margin-left:auto}
+.card.highlight{outline:3px solid var(--ferry);outline-offset:2px}
+.help-btn{font-weight:800}
+.help-panel h3{margin-top:1rem}
+.help-panel p{line-height:1.65}
