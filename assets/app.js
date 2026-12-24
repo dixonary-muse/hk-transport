@@ -80,6 +80,8 @@ var T = {
     directions:"步行路線", to:"往", arrivingHere:"船隻抵達本站", arriving:"即將到站",
     min:function(n){return n+" 分鐘";}, live:"實時", scheduled:"班次",
     noData:"暫無到站資料", details:"詳情",
+    allStops:function(n){return "全線 "+n+" 個站";}, hideStops:"收起車站",
+    youAreHere:"你喺呢站", tapForStops:"撳一下睇全線車站",
     catch:"趕得切", tight:"比較趕", miss:"趕唔切下一班",
     firstCatchable:function(time){return "可趕上 "+time+" 嗰班";},
     showAllRoutes:function(n){return "查看全部 "+n+" 條路線";}, showLess:"收起",
@@ -139,6 +141,8 @@ var T = {
     directions:"Walking directions", to:"to", arrivingHere:"Vessel arriving here", arriving:"Arriving",
     min:function(n){return n+" min";}, live:"Live", scheduled:"Scheduled",
     noData:"No arrival data", details:"Details",
+    allStops:function(n){return "All "+n+" stops";}, hideStops:"Hide stops",
+    youAreHere:"You are here", tapForStops:"Tap to see all stops",
     catch:"Can catch", tight:"Tight", miss:"Miss next one",
     firstCatchable:function(time){return "First catchable "+time;},
     showAllRoutes:function(n){return "Show all "+n+" routes";}, showLess:"Show less",
@@ -400,8 +404,13 @@ function buildCatalogue(rawCat,rawFerry){
     });
     mergedCards=mergedCards.concat(clusters);
   });
+  var stopNames={};
+  Object.keys(stopList).forEach(function(stopId){
+    var name=asRecord(asRecord(stopList[stopId]).name);
+    if(name.zh||name.en) stopNames[stopId]={zh:asString(name.zh),en:asString(name.en)};
+  });
   return {fetchedAt:new Date().toISOString(),holidays:holidays,serviceDayMap:serviceDayMap,
-    cards:mergedCards,routes:routes};
+    cards:mergedCards,routes:routes,stopNames:stopNames};
 }
 
 /* Catalogue cache in IndexedDB (24h TTL); any failure just refetches. */
@@ -414,7 +423,7 @@ function idbGet(){
       req.onsuccess=function(){
         try{
           var tx=req.result.transaction("kv","readonly");
-          var get=tx.objectStore("kv").get("catalogue-v1");
+          var get=tx.objectStore("kv").get("catalogue-v2");
           get.onsuccess=function(){ resolve(get.result||null); };
           get.onerror=function(){ resolve(null); };
         }catch(e){ resolve(null); }
@@ -429,7 +438,7 @@ function idbPut(value){
     req.onsuccess=function(){
       try{
         var tx=req.result.transaction("kv","readwrite");
-        tx.objectStore("kv").put(value,"catalogue-v1");
+        tx.objectStore("kv").put(value,"catalogue-v2");
       }catch(e){}
     };
   }catch(e){}
@@ -504,6 +513,7 @@ function searchNearby(cat,lat,lng,radiusM){
       row={route:s.route.route,routeEn:s.route.routeEn,co:s.route.co,mode:s.route.mode,
         destZh:s.route.destZh,destEn:s.route.destEn,etas:[],noData:true,
         hrefZh:s.route.hrefZh||"",hrefEn:s.route.hrefEn||"",
+        stops:s.route.stops||[],coStopId:s.coStopId,
         gtfsIds:{},bounds:{},seqByGtfs:{}};
       map[key]=row;
     }
@@ -765,9 +775,15 @@ function searchNearby(cat,lat,lng,radiusM){
           .filter(function(e,i,arr){
             return i===0 || Date.parse(e.time)-Date.parse(arr[i-1].time)>30000;
           }).slice(0,3);
+        var stopNames=cat.stopNames||{};
+        var allStops=(row.stops||[]).map(function(stopId){
+          var n=stopNames[stopId]||{};
+          return {zh:n.zh||n.en||stopId,en:n.en||n.zh||stopId,
+            current:stopId===row.coStopId};
+        });
         return {route:row.route,routeEn:row.routeEn,co:row.co,mode:row.mode,
           destZh:row.destZh,destEn:row.destEn,noData:etas.length===0,
-          hrefZh:row.hrefZh,hrefEn:row.hrefEn,etas:etas};
+          hrefZh:row.hrefZh,hrefEn:row.hrefEn,etas:etas,allStops:allStops};
       });
       rows.sort(function(a,b){
         var ea=a.etas.filter(function(e){return e.boardable;})[0];
@@ -795,7 +811,7 @@ var state={
   place:null, locateState:"locating", locateErrorCode:null, locatingPending:false,
   showPlacePanel:false,
   mapOpen:false, mapCenter:null, mapZoom:12, mapPick:null, mapStatus:"idle",
-  expanded:{}, nowMs:Date.now(),
+  expanded:{}, expandedRoutes:{}, nowMs:Date.now(),
   data:null, loading:false, loadingStops:false, error:false, fetching:false
 };
 var searchSeq=0;
@@ -846,7 +862,19 @@ function modeLabel(mode,operators){
   if(mode==="ferry") return L.ferry;
   return operators.indexOf("mtr")>=0 ? L.mtr : L.lightRail;
 }
-function routeLineHtml(route){
+function routeKey(cardId,route){ return cardId+"|"+route.co+"|"+route.route+"|"+route.destZh; }
+function allStopsHtml(route){
+  var L=t(), lang=state.lang;
+  if(!route.allStops||route.allStops.length===0) return "";
+  var html='<div class="all-stops"><p class="all-stops-head">'+esc(L.allStops(route.allStops.length))+'</p><ol>';
+  route.allStops.forEach(function(s,i){
+    html+='<li'+(s.current?' class="current"':'')+'><span class="stop-seq">'+(i+1)+'</span>'+
+      '<span class="stop-name">'+esc(lang==="zh"?s.zh:s.en)+'</span>'+
+      (s.current?'<span class="here">'+esc(L.youAreHere)+'</span>':'')+'</li>';
+  });
+  return html+'</ol></div>';
+}
+function routeLineHtml(route,cardId){
   var L=t(), lang=state.lang;
   var dest = lang==="zh" ? (route.destZh||route.destEn) : (route.destEn||route.destZh);
   var line = route.co==="mtr" ? MTR_LINES[route.route] : null;
@@ -856,10 +884,15 @@ function routeLineHtml(route){
     : (route.co==="lightRail" ? "#009a44" : MODE_COLOR[route.mode]);
   var href = lang==="zh" ? route.hrefZh : route.hrefEn;
   var onlyArriving = route.etas.length>0 && route.etas.every(function(e){return !e.boardable;});
-  var html='<li><span class="route-chip" style="background-color:'+esc(chipColor)+'">'+esc(label)+'</span>'+
+  var key=routeKey(cardId,route), open=!!state.expandedRoutes[key];
+  var html='<li class="route-row" data-action="route-stops" data-key="'+esc(key)+
+    '" role="button" tabindex="0" aria-expanded="'+open+'" title="'+esc(L.tapForStops)+'">'+
+    '<span class="route-chip" style="background-color:'+esc(chipColor)+'">'+esc(label)+'</span>'+
     '<div class="route-body"><p class="dest">'+
     esc(onlyArriving ? L.arrivingHere : L.to+" "+dest)+
-    '<span class="op">'+esc((OPERATORS[route.co]||{})[lang]||route.co)+'</span></p>';
+    '<span class="op">'+esc((OPERATORS[route.co]||{})[lang]||route.co)+'</span>'+
+    '<span class="stops-toggle">'+esc(open?L.hideStops:L.allStops((route.allStops||[]).length))+
+    '<span style="display:inline-flex;'+(open?"transform:rotate(180deg)":"")+'">'+icon("chevron",13)+'</span></span></p>';
   if(route.etas.length===0){
     html+='<p class="nodata">'+esc(L.noData);
     if(href) html+=' <a href="'+esc(href)+'" target="_blank" rel="noreferrer">'+esc(L.details)+'</a>';
@@ -881,11 +914,12 @@ function routeLineHtml(route){
     });
     html+='</p>';
   }
+  if(open) html+=allStopsHtml(route);
   return html+'</div></li>';
 }
-function noDataGroupHtml(routes){
+function noDataGroupHtml(routes,cardId){
   var L=t(), lang=state.lang;
-  var chips="", items=[];
+  var chips="", items=[], openRoute=null;
   routes.forEach(function(route){
     var line = route.co==="mtr" ? MTR_LINES[route.route] : null;
     var label = line ? (lang==="zh"?line.zh:line.en)
@@ -894,14 +928,21 @@ function noDataGroupHtml(routes){
       : (route.co==="lightRail" ? "#009a44" : MODE_COLOR[route.mode]);
     var dest = lang==="zh" ? (route.destZh||route.destEn) : (route.destEn||route.destZh);
     var href = lang==="zh" ? route.hrefZh : route.hrefEn;
-    chips+='<span class="route-chip" style="background-color:'+esc(chipColor)+'">'+esc(label)+'</span>';
-    var item=esc(label+" \u2192 "+dest);
-    if(href) item='<a href="'+esc(href)+'" target="_blank" rel="noreferrer">'+item+'</a>';
+    var key=routeKey(cardId,route), open=!!state.expandedRoutes[key];
+    chips+='<button type="button" class="route-chip chip-btn" data-action="route-stops" data-key="'+
+      esc(key)+'" aria-expanded="'+open+'" title="'+esc(L.tapForStops)+
+      '" style="background-color:'+esc(chipColor)+'">'+esc(label)+'</button>';
+    var item='<button type="button" class="group-item" data-action="route-stops" data-key="'+
+      esc(key)+'" aria-expanded="'+open+'">'+esc(label+" \u2192 "+dest)+'</button>';
+    if(href) item+=' <a href="'+esc(href)+'" target="_blank" rel="noreferrer">'+esc(L.details)+'</a>';
     items.push(item);
+    if(open) openRoute=route;
   });
-  return '<li class="nodata-group"><div class="nodata-chips">'+chips+'</div>'+
+  var html='<li class="nodata-group"><div class="nodata-chips">'+chips+'</div>'+
     '<p class="dest">'+items.join(" \u00b7 ")+'</p>'+
-    '<p class="nodata">'+esc(L.noData)+'</p></li>';
+    '<p class="nodata">'+esc(L.noData)+'</p>';
+  if(openRoute) html+=allStopsHtml(openRoute);
+  return html+'</li>';
 }
 function cardHtml(card){
   var L=t(), lang=state.lang, place=state.place;
@@ -959,8 +1000,8 @@ function cardHtml(card){
   if(firstCatchable)
     html+='<p class="first-catchable">'+esc(L.firstCatchable(firstCatchable))+'</p>';
   html+='</div></div><ul class="routes">';
-  visibleRoutes.forEach(function(route){ html+=routeLineHtml(route); });
-  if(noDataRoutes.length>0) html+=noDataGroupHtml(noDataRoutes);
+  visibleRoutes.forEach(function(route){ html+=routeLineHtml(route,card.id); });
+  if(noDataRoutes.length>0) html+=noDataGroupHtml(noDataRoutes,card.id);
   html+='</ul>';
   if(dataRoutes.length>6){
     html+='<div class="expand-row"><button type="button" class="btn" data-action="expand" data-id="'+
@@ -1201,7 +1242,7 @@ function setPlace(place){
   state.place=place; state.locateState="ok"; state.locateErrorCode=null;
   state.locatingPending=false; state.showPlacePanel=false;
   state.mapOpen=false; state.mapCenter=null; state.mapPick=null;
-  state.data=null; state.expanded={};
+  state.data=null; state.expanded={}; state.expandedRoutes={};
   doSearch();
 }
 /* Geolocation, tuned for iOS Safari:
@@ -1558,6 +1599,7 @@ function initMapPicker(){
 window.addEventListener("resize",function(){ positionMapPin(); });
 
 document.getElementById("app").addEventListener("click",function(ev){
+  if(ev.target.closest && ev.target.closest("a")) return;
   var btn=ev.target.closest ? ev.target.closest("[data-action]") : null;
   if(!btn) return;
   var action=btn.getAttribute("data-action");
@@ -1601,6 +1643,20 @@ document.getElementById("app").addEventListener("click",function(ev){
     state.expanded[id]=!state.expanded[id];
     renderResults();
   }
+  else if(action==="route-stops"){
+    var key=btn.getAttribute("data-key");
+    state.expandedRoutes[key]=!state.expandedRoutes[key];
+    renderResults();
+  }
+});
+document.getElementById("app").addEventListener("keydown",function(ev){
+  if(ev.key!=="Enter"&&ev.key!==" ") return;
+  var row=ev.target.closest ? ev.target.closest(".route-row") : null;
+  if(!row||ev.target!==row) return;
+  ev.preventDefault();
+  var key=row.getAttribute("data-key");
+  state.expandedRoutes[key]=!state.expandedRoutes[key];
+  renderResults();
 });
 document.getElementById("app").addEventListener("change",function(ev){
   if(ev.target.id==="radius"){
