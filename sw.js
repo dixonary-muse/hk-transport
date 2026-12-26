@@ -3,13 +3,13 @@
    Cross-origin requests (stop catalogue, ETA APIs, OSRM) are network-only
    here — the catalogue is cached separately in IndexedDB by app.js and
    ETA responses must never be served stale. */
-var CACHE = "hk-transport-v20261226a";
+var CACHE = "hk-transport-v20261226b";
 var SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./assets/style.css?v=20261226a",
-  "./assets/app.js?v=20261226a",
+  "./assets/style.css?v=20261226b",
+  "./assets/app.js?v=20261226b",
   "./assets/favicon.svg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
