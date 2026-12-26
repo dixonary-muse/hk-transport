@@ -14,7 +14,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 - 卡頂有 **Google Maps 步行路線**掣，一撳即開
 - 撳路線行展開**全線車站**（編號列出，標明「你喺呢站」）；無到站資料嘅路線會合併成一行，撳個別路線一樣睇到全線站
 - **⭐ 我的最愛**：星星收藏車站或者個別路線，置頂顯示並保持實時更新，唔喺搜尋範圍入面都會照顯示；收藏儲喺部機（localStorage）
-- **📌 置頂車站**：撳車站卡上面嘅「置頂」掣，之後只要呢個站出現喺搜尋結果入面就會排最前（唔受排序影響，多個置頂按置頂先後排，最新置頂排第一），再撳取消；同最愛唔同，置頂唔會令範圍外／篩選走咗嘅站出現，只改變次序；儲喺部機（localStorage）
+- **📌 置頂車站**：撳車站卡上面嘅「置頂」掣，之後只要呢個站出現喺搜尋結果入面就會喺「已置頂車站」區排最前，喺「我的最愛」上面（唔受排序影響，多個置頂按置頂先後排，最新置頂排第一），再撳取消；同最愛唔同，置頂唔會令範圍外／篩選走咗嘅站出現，只改變次序；儲喺部機（localStorage）
 - **出門倒數**：每條路線顯示「X 分鐘後出門」／「而家出門」（到站時間減步行時間）；可開**震動提示**，收藏路線夠鐘出門時震一下
 - **車費**：顯示由本站上車嘅成人單程車費（電車劃一車費）
 - **尾班車／首班車提示**：按時間表推算，尾班車會標明；服務完結會顯示「今日服務已完結，首班車 HH:MM」
@@ -33,7 +33,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 - **Google Maps walking directions** button at the top of every card
 - Tap a route row to expand its **full stop list** (numbered, current stop marked "You are here"); routes with no arrival data are grouped into one row, and tapping one still shows its stops
 - **⭐ Favourites**: star a stop or an individual route to pin it at the top with live ETAs, even when it is outside the search radius; stored on your device (localStorage)
-- **📌 Pinned stops**: tap “Pin” on a stop card and, whenever that stop appears in the search results, it is shown at the top regardless of sorting (multiple pins keep pin order, most recently pinned first); tap again to unpin. Unlike Favourites, pinning never makes an out-of-radius or filtered-out stop appear — it only reorders results; stored on your device (localStorage)
+- **📌 Pinned stops**: tap “Pin” on a stop card and, whenever that stop appears in the search results, it is shown in a “Pinned stops” section at the very top, above Favourites, regardless of sorting (multiple pins keep pin order, most recently pinned first); tap again to unpin. Unlike Favourites, pinning never makes an out-of-radius or filtered-out stop appear — it only reorders results; stored on your device (localStorage)
 - **Leave-now countdown**: each route shows "Leave in X min" / "Leave now" (arrival minus walk time); optional **vibration alert** when a favourited route hits leave-now
 - **Fares**: adult single fare boarding at this stop (flat fare for trams)
 - **Last / first bus hints**: worked out from the timetable — last departures are flagged, and after service ends you see "Service ended — first bus HH:MM"
