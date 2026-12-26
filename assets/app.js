@@ -73,6 +73,7 @@ var T = {
     radius:"範圍", sortArrival:"最快到站", sortWalk:"最快步行到站",
     all:"全部", bus:"巴士", minibus:"小巴", ferry:"渡輪", mtr:"地鐵", lightRail:"輕鐵", tram:"電車",
     favourites:"我的最愛", favAdd:"加入最愛", favRemove:"取消最愛", favouriteBadge:"最愛",
+    pinStop:"置頂", pinAdd:"置頂呢個站（喺搜尋結果入面排最前）", pinRemove:"取消置頂", pinnedBadge:"已置頂",
     leaveIn:function(n){return n+" 分鐘後出門";}, leaveNow:"而家出門",
     vibrate:"出門震動提示", vibrateOn:"震動提示：開", vibrateOff:"震動提示：關",
     fare:function(x){return "$"+x;}, lastBus:"尾班車",
@@ -90,6 +91,7 @@ var T = {
       ["車站卡","每張卡頂有「步行路線」掣，開 Google Maps 步行導航去嗰個站。卡上顯示距離、步行時間，同趕唔趕得切下一班（綠色趕得切、黃色比較趕、紅色趕唔切）。到站時間標明「實時」定「班次」：實時係營辦商即時資料，班次係時間表時間。"],
       ["全線車站","撳任何路線行會展開全線車站，編號列出，你而家喺邊個站會標明「你喺呢站」；再撳收起。無到站資料嘅路線會合併成一行，撳個別路線一樣睇到全線站。"],
       ["我的最愛","撳車站或者路線旁邊嘅星星加入最愛，置頂顯示並保持實時更新，唔喺搜尋範圍入面都會照顯示。再撳星星取消。收藏儲喺部機，唔會上傳。"],
+      ["置頂車站","撳車站卡上面嘅「置頂」掣，之後只要呢個站出現喺搜尋結果入面，就會排喺結果最前（唔受排序影響，多個置頂站按置頂先後排，最新置頂排第一）；再撳一次取消置頂，返返正常位置。同「我的最愛」唔同：置頂唔會令範圍外或者篩選走咗嘅站出現，只係改變結果次序。置頂儲喺部機。"],
       ["出門倒數同震動","每條路線顯示「X 分鐘後出門」或者「而家出門」（到站時間減步行時間）。開「震動提示」之後，收藏路線夠鐘出門時部機會震一下（頁面要開住）。"],
       ["車費同尾班車","路線旁邊嘅價錢係由本站上車嘅成人單程車費（電車劃一）。「尾班車」同「今日服務已完結，首班車…」係按時間表首／尾班車推算，實際班次可能有變。"],
       ["目的地搜尋","喺「想去邊？（站名）」輸入站名（中英文都得），只會顯示經該站嘅路線，並標明仲有幾多個站；撳 × 清除。"],
@@ -162,6 +164,7 @@ var T = {
     radius:"Radius", sortArrival:"Fastest arrival", sortWalk:"Fastest walk",
     all:"All", bus:"Bus", minibus:"Minibus", ferry:"Ferry", mtr:"MTR", lightRail:"Light Rail", tram:"Tram",
     favourites:"Favourites", favAdd:"Add to favourites", favRemove:"Remove from favourites", favouriteBadge:"Favourite",
+    pinStop:"Pin", pinAdd:"Pin this stop (show first in search results)", pinRemove:"Unpin this stop", pinnedBadge:"Pinned",
     leaveIn:function(n){return "Leave in "+n+" min";}, leaveNow:"Leave now",
     vibrate:"Leave-now vibration", vibrateOn:"Vibration alert: On", vibrateOff:"Vibration alert: Off",
     fare:function(x){return "$"+x;}, lastBus:"Last bus",
@@ -179,6 +182,7 @@ var T = {
       ["Stop cards","The “Walking directions” button at the top of each card opens Google Maps walking navigation to that stop. Cards show distance, walk time, and whether you can catch the next departure (green = can catch, amber = tight, red = miss). Arrivals are labelled “Live” (real-time operator data) or “Scheduled” (timetable)."],
       ["Full stop list","Tap any route row to expand its full numbered stop list, with your stop marked “You are here”; tap again to collapse. Routes with no arrival data are grouped into one row — tapping one still shows its stops."],
       ["Favourites","Tap the star beside a stop or route to pin it at the top with live ETAs, even outside the search radius. Tap the star again to unpin. Favourites are stored on your device only."],
+      ["Pinned stops","Tap “Pin” on a stop card and, whenever that stop appears in the search results, it is shown at the top of the list regardless of sorting (multiple pinned stops keep pin order, most recently pinned first). Tap again to unpin and it returns to its normal position. Unlike Favourites, pinning never makes a stop outside the radius or filtered out appear — it only reorders results. Pins are stored on your device."],
       ["Leave-now countdown and vibration","Each route shows “Leave in X min” or “Leave now” (arrival minus walk time). With the vibration alert on, your phone buzzes when a favourited route hits leave-now (keep the page open)."],
       ["Fares and last bus","The price beside a route is the adult single fare boarding at this stop (flat fare for trams). “Last bus” and “Service ended — first bus …” come from timetable first/last departures; actual service may vary."],
       ["Destination search","Type a stop name (Chinese or English) in “Where to?” to keep only routes that pass it, with how many stops away it is. Tap × to clear."],
@@ -229,6 +233,7 @@ function icon(name,size){
     chevron:'<path d="m6 9 6 6 6-6"/>',
     tram:'<path d="M12 2v3M7 5h10"/><rect x="5" y="5" width="14" height="12" rx="2"/><path d="M5 11h14M8 21l1.5-4M16 21l-1.5-4"/><circle cx="9" cy="14" r=".6" fill="currentColor"/><circle cx="15" cy="14" r=".6" fill="currentColor"/>',
     star:'<polygon points="12 2.5 14.9 8.6 21.5 9.5 16.7 14.1 17.9 20.7 12 17.5 6.1 20.7 7.3 14.1 2.5 9.5 9.1 8.6" />',
+    thumbtack:'<path d="M9 3h6v6l3.5 3.5a1 1 0 0 1-.7 1.5H13v6l-1 1.5L11 20v-6H6.2a1 1 0 0 1-.7-1.5L9 9z"/>',
     list:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r=".8" fill="currentColor"/><circle cx="4" cy="12" r=".8" fill="currentColor"/><circle cx="4" cy="18" r=".8" fill="currentColor"/>',
     map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>'
   };
@@ -1010,6 +1015,25 @@ function loadFavourites(){
 function saveFavourites(){
   storageSet("hk-transport-favourites",JSON.stringify(state.favourites));
 }
+/* Pinned stops: ordered card IDs, most recently pinned first. Pinning only
+   reorders results the stop is already in — unlike favourites it never
+   force-includes a stop outside the radius or filtered out. */
+function loadPinnedStops(){
+  try{
+    var parsed=JSON.parse(storageGet("hk-transport-pinned-stops")||"null");
+    if(Array.isArray(parsed)){
+      var seen={}, out=[];
+      parsed.forEach(function(id){
+        if(typeof id==="string"&&id&&!seen[id]){ seen[id]=true; out.push(id); }
+      });
+      return out;
+    }
+  }catch(e){}
+  return [];
+}
+function savePinnedStops(){
+  storageSet("hk-transport-pinned-stops",JSON.stringify(state.pinnedStops));
+}
 var state={
   lang: storageGet("hk-transport-lang")==="en" ? "en" : "zh",
   sort:"arrival", radiusM:800, modeFilter:"all",
@@ -1017,7 +1041,7 @@ var state={
   showPlacePanel:false,
   mapOpen:false, mapCenter:null, mapZoom:12, mapPick:null, mapStatus:"idle",
   expanded:{}, expandedRoutes:{}, nowMs:Date.now(),
-  favourites:loadFavourites(),
+  favourites:loadFavourites(), pinnedStops:loadPinnedStops(),
   vibrate:storageGet("hk-transport-vibrate")==="1",
   destQuery:"", viewMode:"list", showHelp:false,
   data:null, loading:false, loadingStops:false, error:false, fetching:false
@@ -1032,6 +1056,16 @@ function favCardIds(){
   return Object.keys(ids);
 }
 function isFavStop(cardId){ return !!state.favourites.stops[cardId]; }
+function isPinnedStop(cardId){ return state.pinnedStops.indexOf(cardId)>=0; }
+function pinBtnHtml(cardId){
+  var L=t(), active=isPinnedStop(cardId);
+  return '<button type="button" class="pin-btn'+(active?" active":"")+
+    '" data-action="pin-stop" data-key="'+esc(cardId)+'" aria-pressed="'+active+
+    '" aria-label="'+esc(active?L.pinRemove:L.pinAdd)+'" title="'+
+    esc(active?L.pinRemove:L.pinAdd)+'">'+
+    '<span style="display:inline-flex">'+icon("thumbtack",14)+'</span>'+
+    esc(L.pinStop)+'</button>';
+}
 function isFavRoute(key){ return !!state.favourites.routes[key]; }
 function starBtnHtml(action,key,active){
   var L=t();
@@ -1096,6 +1130,18 @@ function visibleCards(){
       if(tb!==null) return 1;
       return a.distanceM-b.distanceM;
     });
+  }
+  /* Pinned stops first, in pin order (most recently pinned first),
+     regardless of sort; the rest keep the sort above. Only stops already
+     in the filtered results move — pinning never adds a stop. */
+  if(state.pinnedStops.length>0){
+    var pinOrder={};
+    state.pinnedStops.forEach(function(id,i){ pinOrder[id]=i; });
+    var pinned=filtered.filter(function(c){ return pinOrder[c.id]!==undefined; })
+      .sort(function(a,b){ return pinOrder[a.id]-pinOrder[b.id]; });
+    if(pinned.length>0)
+      filtered=pinned.concat(filtered.filter(function(c){
+        return pinOrder[c.id]===undefined; }));
   }
   return filtered;
 }
@@ -1292,11 +1338,14 @@ function cardHtml(card){
   });
   if(isFavStop(card.id))
     html+='<span class="badge badge-fav">★ '+esc(L.favouriteBadge)+'</span>';
-  else if(card.beyondRadius){
+  if(isPinnedStop(card.id))
+    html+='<span class="badge badge-pinned">'+icon("thumbtack",11)+esc(L.pinnedBadge)+'</span>';
+  else if(card.beyondRadius&&!isFavStop(card.id)){
     html+='<span class="badge badge-beyond">'+
       esc(card.modes.indexOf("ferry")>=0?L.beyondPier:L.beyondStation)+'</span>';
   }
-  html+='</div><h3>'+esc(name)+starBtnHtml("fav-stop",card.id,isFavStop(card.id))+'</h3>';
+  html+='</div><h3>'+esc(name)+starBtnHtml("fav-stop",card.id,isFavStop(card.id))+
+    pinBtnHtml(card.id)+'</h3>';
   if(otherName && otherName!==name) html+='<p class="other-name">'+esc(otherName)+'</p>';
   html+='<p class="operators">'+esc(operators.map(function(co){
       return (OPERATORS[co]||{})[lang]||co; }).join(" · "))+'</p></div>';
@@ -2187,6 +2236,14 @@ document.getElementById("app").addEventListener("click",function(ev){
       state.favourites.routes[routeKeyValue]=
         {cardId:routeKeyValue.split("|")[0]};
     saveFavourites();
+    renderResults();
+  }
+  else if(action==="pin-stop"){
+    var pinId=btn.getAttribute("data-key");
+    var pinIdx=state.pinnedStops.indexOf(pinId);
+    if(pinIdx>=0) state.pinnedStops.splice(pinIdx,1);
+    else state.pinnedStops.unshift(pinId); /* most recently pinned first */
+    savePinnedStops();
     renderResults();
   }
   else if(action==="view"){

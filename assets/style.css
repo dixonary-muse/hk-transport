@@ -198,6 +198,13 @@ html[data-font-size="large"]{font-size:19px}
 .star-btn.active{color:#e8a100}
 .star-btn.active svg{fill:#e8a100}
 .badge-fav{background:#e8a100}
+.pin-btn{display:inline-flex;align-items:center;gap:.25rem;border:1px solid var(--border);
+  background:none;padding:.1875rem .5625rem;margin-left:.375rem;vertical-align:middle;
+  color:var(--dim);font:inherit;font-size:.8125rem;font-weight:700;line-height:1.2;
+  border-radius:999px;cursor:pointer}
+.pin-btn.active{background:var(--ferry);border-color:var(--ferry);color:#fff}
+.pin-btn.active svg{fill:#fff}
+.badge-pinned{background:var(--ferry)}
 .favourites{margin-top:1rem}
 .favourites h2{font-size:1rem;margin:0;color:#b97e00}
 .favourites ul.cards{margin-top:.5rem}
