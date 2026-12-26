@@ -208,6 +208,9 @@ html[data-font-size="large"]{font-size:19px}
 .favourites{margin-top:1rem}
 .favourites h2{font-size:1rem;margin:0;color:#b97e00}
 .favourites ul.cards{margin-top:.5rem}
+.pinned-section{margin-top:1rem}
+.pinned-section h2{font-size:1rem;margin:0;color:var(--ferry);display:flex;align-items:center;gap:.375rem}
+.pinned-section ul.cards{margin-top:.5rem}
 .fare{margin-left:.5rem;font-size:.8125rem;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums}
 .last-bus{margin-left:.5rem;font-size:.6875rem;font-weight:800;color:var(--miss);
   border:1px solid var(--miss);border-radius:999px;padding:.0625rem .4375rem;white-space:nowrap}

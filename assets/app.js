@@ -74,6 +74,7 @@ var T = {
     all:"全部", bus:"巴士", minibus:"小巴", ferry:"渡輪", mtr:"地鐵", lightRail:"輕鐵", tram:"電車",
     favourites:"我的最愛", favAdd:"加入最愛", favRemove:"取消最愛", favouriteBadge:"最愛",
     pinStop:"置頂", pinAdd:"置頂呢個站（喺搜尋結果入面排最前）", pinRemove:"取消置頂", pinnedBadge:"已置頂",
+    pinnedSection:"已置頂車站",
     leaveIn:function(n){return n+" 分鐘後出門";}, leaveNow:"而家出門",
     vibrate:"出門震動提示", vibrateOn:"震動提示：開", vibrateOff:"震動提示：關",
     fare:function(x){return "$"+x;}, lastBus:"尾班車",
@@ -91,7 +92,7 @@ var T = {
       ["車站卡","每張卡頂有「步行路線」掣，開 Google Maps 步行導航去嗰個站。卡上顯示距離、步行時間，同趕唔趕得切下一班（綠色趕得切、黃色比較趕、紅色趕唔切）。到站時間標明「實時」定「班次」：實時係營辦商即時資料，班次係時間表時間。"],
       ["全線車站","撳任何路線行會展開全線車站，編號列出，你而家喺邊個站會標明「你喺呢站」；再撳收起。無到站資料嘅路線會合併成一行，撳個別路線一樣睇到全線站。"],
       ["我的最愛","撳車站或者路線旁邊嘅星星加入最愛，置頂顯示並保持實時更新，唔喺搜尋範圍入面都會照顯示。再撳星星取消。收藏儲喺部機，唔會上傳。"],
-      ["置頂車站","撳車站卡上面嘅「置頂」掣，之後只要呢個站出現喺搜尋結果入面，就會排喺結果最前（唔受排序影響，多個置頂站按置頂先後排，最新置頂排第一）；再撳一次取消置頂，返返正常位置。同「我的最愛」唔同：置頂唔會令範圍外或者篩選走咗嘅站出現，只係改變結果次序。置頂儲喺部機。"],
+      ["置頂車站","撳車站卡上面嘅「置頂」掣，之後只要呢個站出現喺搜尋結果入面，就會喺「已置頂車站」區排喺最前，喺「我的最愛」同其他結果上面（唔受排序影響，多個置頂站按置頂先後排，最新置頂排第一）；再撳一次取消置頂，返返正常位置。同「我的最愛」唔同：置頂唔會令範圍外或者篩選走咗嘅站出現，只係改變結果次序。置頂儲喺部機。"],
       ["出門倒數同震動","每條路線顯示「X 分鐘後出門」或者「而家出門」（到站時間減步行時間）。開「震動提示」之後，收藏路線夠鐘出門時部機會震一下（頁面要開住）。"],
       ["車費同尾班車","路線旁邊嘅價錢係由本站上車嘅成人單程車費（電車劃一）。「尾班車」同「今日服務已完結，首班車…」係按時間表首／尾班車推算，實際班次可能有變。"],
       ["目的地搜尋","喺「想去邊？（站名）」輸入站名（中英文都得），只會顯示經該站嘅路線，並標明仲有幾多個站；撳 × 清除。"],
@@ -165,6 +166,7 @@ var T = {
     all:"All", bus:"Bus", minibus:"Minibus", ferry:"Ferry", mtr:"MTR", lightRail:"Light Rail", tram:"Tram",
     favourites:"Favourites", favAdd:"Add to favourites", favRemove:"Remove from favourites", favouriteBadge:"Favourite",
     pinStop:"Pin", pinAdd:"Pin this stop (show first in search results)", pinRemove:"Unpin this stop", pinnedBadge:"Pinned",
+    pinnedSection:"Pinned stops",
     leaveIn:function(n){return "Leave in "+n+" min";}, leaveNow:"Leave now",
     vibrate:"Leave-now vibration", vibrateOn:"Vibration alert: On", vibrateOff:"Vibration alert: Off",
     fare:function(x){return "$"+x;}, lastBus:"Last bus",
@@ -182,7 +184,7 @@ var T = {
       ["Stop cards","The “Walking directions” button at the top of each card opens Google Maps walking navigation to that stop. Cards show distance, walk time, and whether you can catch the next departure (green = can catch, amber = tight, red = miss). Arrivals are labelled “Live” (real-time operator data) or “Scheduled” (timetable)."],
       ["Full stop list","Tap any route row to expand its full numbered stop list, with your stop marked “You are here”; tap again to collapse. Routes with no arrival data are grouped into one row — tapping one still shows its stops."],
       ["Favourites","Tap the star beside a stop or route to pin it at the top with live ETAs, even outside the search radius. Tap the star again to unpin. Favourites are stored on your device only."],
-      ["Pinned stops","Tap “Pin” on a stop card and, whenever that stop appears in the search results, it is shown at the top of the list regardless of sorting (multiple pinned stops keep pin order, most recently pinned first). Tap again to unpin and it returns to its normal position. Unlike Favourites, pinning never makes a stop outside the radius or filtered out appear — it only reorders results. Pins are stored on your device."],
+      ["Pinned stops","Tap “Pin” on a stop card and, whenever that stop appears in the search results, it is shown in a “Pinned stops” section at the very top, above Favourites and all other results, regardless of sorting (multiple pinned stops keep pin order, most recently pinned first). Tap again to unpin and it returns to its normal position. Unlike Favourites, pinning never makes a stop outside the radius or filtered out appear — it only reorders results. Pins are stored on your device."],
       ["Leave-now countdown and vibration","Each route shows “Leave in X min” or “Leave now” (arrival minus walk time). With the vibration alert on, your phone buzzes when a favourited route hits leave-now (keep the page open)."],
       ["Fares and last bus","The price beside a route is the adult single fare boarding at this stop (flat fare for trams). “Last bus” and “Service ended — first bus …” come from timetable first/last departures; actual service may vary."],
       ["Destination search","Type a stop name (Chinese or English) in “Where to?” to keep only routes that pass it, with how many stops away it is. Tap × to clear."],
@@ -1582,6 +1584,17 @@ function render(){
   initMapPicker();
   initResultsMap();
 }
+/* Pinned stops section: rendered at the very top, above favourites,
+   matching the Muse version. Cards come from visibleCards() (already
+   mode/destination filtered and pin-ordered), so pinning never
+   force-includes a stop that is not in the current results. */
+function pinnedHtml(cards){
+  var L=t();
+  if(cards.length===0) return "";
+  return '<section class="pinned-section"><h2>'+icon("thumbtack",14)+' '+
+    esc(L.pinnedSection)+'</h2>'+
+    '<ul class="cards">'+cards.map(cardHtml).join("")+'</ul></section>';
+}
 /* Pinned favourites: favourite stop cards in full, plus route-only cards
    for favourited routes whose stop is not itself favourited. */
 function favouritesHtml(){
@@ -1640,7 +1653,14 @@ function resultsHtml(){
   if(state.viewMode==="map")
     return '<div class="results-map-wrap"><div class="results-map" id="results-map"></div>'+
       '<div class="map-popup" id="map-popup" hidden></div></div>';
-  return favouritesHtml()+'<ul class="cards">'+cards.map(cardHtml).join("")+'</ul>';
+  /* Pinned stops section first (above favourites), then favourites,
+     then the remaining results — pinned cards are not duplicated in
+     the main list. */
+  var pinnedCards=cards.filter(function(c){ return isPinnedStop(c.id); });
+  var restCards=cards.filter(function(c){ return !isPinnedStop(c.id); });
+  return pinnedHtml(pinnedCards)+favouritesHtml()+
+    (restCards.length>0
+      ? '<ul class="cards">'+restCards.map(cardHtml).join("")+'</ul>' : "");
 }
 function renderResults(){
   destroyResultsMap();
