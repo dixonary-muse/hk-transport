@@ -24,7 +24,8 @@
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-  main{margin:0 auto;width:100%;max-width:48rem;padding:1rem 1rem 2.5rem}
+  main{margin:0 auto;width:100%;max-width:48rem;
+    padding:calc(1rem + env(safe-area-inset-top,0px)) calc(1rem + env(safe-area-inset-right,0px)) 2.5rem calc(1rem + env(safe-area-inset-left,0px))}
   button,select,input{min-height:2.75rem;font:inherit}
   button{cursor:pointer}
   button:disabled{opacity:.5;cursor:default}
