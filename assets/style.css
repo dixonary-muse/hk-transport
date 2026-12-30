@@ -59,8 +59,13 @@
   .map-picker{position:absolute;inset:0}
   .map-overlay{position:absolute;inset:0;z-index:3;touch-action:none;cursor:grab}
   .map-overlay:active{cursor:grabbing}
-  .map-pin{position:absolute;z-index:4;color:var(--bus);pointer-events:none;
+  /* Centre pin: fixed at exact map centre, tip on centre point. */
+  .map-pin{position:absolute;left:50%;top:50%;z-index:4;color:var(--bus);
+    pointer-events:none;transform:translate(-50%,-100%);
     filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));line-height:0}
+  .map-pin::after{content:"";position:absolute;left:50%;bottom:-3px;
+    width:6px;height:6px;border-radius:50%;background:var(--bus);
+    border:1.5px solid #fff;transform:translateX(-50%)}
   .map-pin[hidden]{display:none}
   .map-zoom{position:absolute;top:.625rem;right:.625rem;z-index:5;display:flex;flex-direction:column;
     overflow:hidden;border-radius:.625rem;border:1px solid var(--border);background:var(--surface)}

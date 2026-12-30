@@ -56,14 +56,14 @@ var T = {
     openNewTabHint:"如果呢頁係嵌入喺其他 App 或者網站入面，定位可能被阻擋。喺新分頁開啟再撳「重新定位」試吓。",
     retryLocate:"再試定位", pickArea:"揀地區搜尋",
     mapPick:"地圖揀位置", mapOpenBtn:"開啟地圖揀位置",
-    mapHint:"撳地圖任何位置放低圖釘，或者拖動地圖、用雙指／＋－放大縮小嚟搵位置，再撳「用呢個位置搜尋」。",
+    mapHint:"拖動地圖，圖釘位置就係搜尋位置，撳地圖亦可跳去嗰度。用雙指／＋－放大縮小，再撳「用呢個位置搜尋」。",
     mapLoading:"載入地圖中…",
     mapUnavailable:"地圖暫時載入唔到。你可以用「重新定位」，或者揀下面地區搜尋。",
     mapRetry:"再試載入地圖", mapConfirm:"用呢個位置搜尋",
-    mapPickedNone:"未揀位置 — 撳地圖放低圖釘。",
+    mapPickedNone:"拖動地圖，圖釘位置就係搜尋位置。",
     mapPicked:function(lat,lng){return "已揀位置："+lat+", "+lng;},
     mapOutside:"呢個位置唔喺香港範圍入面，請喺香港範圍內揀位置。",
-    mapAria:"地圖：撳一下揀位置，拖動移動地圖",
+    mapAria:"地圖：拖動移動中央圖釘，撳一下跳去嗰度",
     zoomIn:"放大地圖", zoomOut:"縮小地圖",
     mapFallbackAlt:"香港地圖，紅色圖釘係下面可以揀嘅預設地區",
     currentLocation:"目前位置", presetLocation:"搜尋位置（預設地區）", mapLocation:"搜尋位置（地圖揀選）",
@@ -87,7 +87,7 @@ var T = {
     tramNoLive:"電車無實時到站資料",
     helpBtn:"使用說明", helpTitle:"使用說明", helpClose:"關閉",
     helpSections:[
-      ["定位同轉位置","一開 app 會自動用你目前位置搜尋附近車站。撳「轉位置」可以喺地圖上面撳任何位置、或者揀預設地區嚟搜尋；「重新定位」會再攞過 GPS 位置。"],
+      ["定位同轉位置","一開 app 會自動用你目前位置搜尋附近車站。撳「轉位置」拖動地圖，中央圖釘位置就係搜尋位置（撳地圖亦可跳去嗰度），或者揀預設地區嚟搜尋；「重新定位」會再攞過 GPS 位置。"],
       ["篩選、排序同範圍","上面嘅掣可以篩選巴士／小巴／渡輪／地鐵／電車；排序可揀「最快到站」或者「最快步行到站」；範圍可揀 300 米至 2 公里。"],
       ["車站卡","每張卡頂有「步行路線」掣，開 Google Maps 步行導航去嗰個站。卡上顯示距離、步行時間，同趕唔趕得切下一班（綠色趕得切、黃色比較趕、紅色趕唔切）。到站時間標明「實時」定「班次」：實時係營辦商即時資料，班次係時間表時間。"],
       ["全線車站","撳任何路線行會展開全線車站，編號列出，你而家喺邊個站會標明「你喺呢站」；再撳收起。無到站資料嘅路線會合併成一行，撳個別路線一樣睇到全線站。"],
@@ -148,14 +148,14 @@ var T = {
     openNewTabHint:"If this page is embedded inside another app or website, location may be blocked. Open it in a new tab and tap “Locate me” there.",
     retryLocate:"Try locating again", pickArea:"Search an area",
     mapPick:"Pick on the map", mapOpenBtn:"Open the map to pick a place",
-    mapHint:"Tap anywhere on the map to drop the pin, or drag the map and pinch / use + − to zoom, then tap “Search from this place”.",
+    mapHint:"Drag the map — the pin marks the search place; tap to jump there. Pinch / use + − to zoom, then tap “Search from this place”.",
     mapLoading:"Loading map…",
     mapUnavailable:"The map couldn't load right now. Use “Locate me”, or pick an area below.",
     mapRetry:"Try loading the map again", mapConfirm:"Search from this place",
-    mapPickedNone:"No place picked yet — tap the map to drop the pin.",
+    mapPickedNone:"Drag the map — the pin marks the search place.",
     mapPicked:function(lat,lng){return "Picked place: "+lat+", "+lng;},
     mapOutside:"That place is outside Hong Kong — please pick a place within Hong Kong.",
-    mapAria:"Map: tap to pick a place, drag to move the map",
+    mapAria:"Map: drag to move the centre pin, tap to jump there",
     zoomIn:"Zoom map in", zoomOut:"Zoom map out",
     mapFallbackAlt:"Map of Hong Kong; red pins mark the preset areas listed below",
     currentLocation:"Current location", presetLocation:"Search location (preset area)", mapLocation:"Search location (picked on map)",
@@ -179,7 +179,7 @@ var T = {
     tramNoLive:"No live tram arrival data",
     helpBtn:"Help", helpTitle:"Help", helpClose:"Close",
     helpSections:[
-      ["Location and changing place","The app searches around your current location when it opens. Tap “Change place” to pick any spot on the map or choose a preset area; “Re-locate” fetches a fresh GPS fix."],
+      ["Location and changing place","The app searches around your current location when it opens. Tap “Change place” and drag the map — the centre pin marks the search place (tap to jump there) — or choose a preset area; “Re-locate” fetches a fresh GPS fix."],
       ["Filters, sorting and radius","Filter by bus / minibus / ferry / MTR / tram, sort by fastest arrival or fastest walk, and set the search radius from 300 m to 2 km."],
       ["Stop cards","The “Walking directions” button at the top of each card opens Google Maps walking navigation to that stop. Cards show distance, walk time, and whether you can catch the next departure (green = can catch, amber = tight, red = miss). Arrivals are labelled “Live” (real-time operator data) or “Scheduled” (timetable)."],
       ["Full stop list","Tap any route row to expand its full numbered stop list, with your stop marked “You are here”; tap again to collapse. Routes with no arrival data are grouped into one row — tapping one still shows its stops."],
@@ -1418,7 +1418,7 @@ function mapPickerHtml(){
   return html+'<div class="map-wrap" id="map-wrap" role="application" aria-label="'+esc(L.mapAria)+'">'+
     '<div class="map-picker" id="map-picker"></div>'+
     '<div class="map-overlay" id="map-overlay"></div>'+
-    '<div class="map-pin" id="map-pin" hidden>'+
+    '<div class="map-pin" id="map-pin" aria-hidden="true">'+
       '<svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+
       '<path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/>'+
       '<circle cx="12" cy="10" r="2.6" fill="#fff"/></svg></div>'+
@@ -1430,7 +1430,7 @@ function mapPickerHtml(){
     '<p class="map-picked" id="map-picked"></p>'+
     '<p class="error" id="map-error" role="alert" hidden></p>'+
     '<button type="button" class="btn btn-primary map-confirm" id="map-confirm" '+
-      'data-action="map-confirm" disabled>'+icon("pin",17)+esc(L.mapConfirm)+'</button>';
+      'data-action="map-confirm">'+icon("pin",17)+esc(L.mapConfirm)+'</button>';
 }
 
 function render(){
@@ -1920,8 +1920,16 @@ function ensureMapState(){
       : {lat:22.35,lng:114.15};
     state.mapZoom=state.place?15:12;
   }
-  if(!state.mapPick && state.place)
-    state.mapPick={lat:state.place.lat,lng:state.place.lng};
+  syncMapPickToCenter();
+}
+/* Centre-pin model: the pin is fixed at the exact map centre and the
+   search place is always the map centre. Tap detection on iPhone proved
+   unreliable (tiles load, drag pans, tap drops no pin), so picking no
+   longer depends on taps: drag/pinch/zoom move the map under the pin,
+   and a tap merely recentres the map on the tapped point. */
+function syncMapPickToCenter(){
+  if(state.mapCenter)
+    state.mapPick={lat:state.mapCenter.lat,lng:state.mapCenter.lng};
 }
 function inHongKong(lat,lng){
   return lat>=HK_BOUNDS.minLat&&lat<=HK_BOUNDS.maxLat&&
@@ -2038,36 +2046,26 @@ function remountMap(){
   positionMapPin();
   updateMapPickUi();
 }
-function positionMapPin(dx,dy){
-  var wrap=document.getElementById("map-wrap");
+function positionMapPin(){
   var pin=document.getElementById("map-pin");
-  if(!wrap||!pin) return;
-  if(!state.mapPick||!state.mapCenter){ pin.hidden=true; return; }
-  var rect=wrap.getBoundingClientRect();
-  var c=latLngToWorld(state.mapCenter.lat,state.mapCenter.lng,state.mapZoom);
-  var p=latLngToWorld(state.mapPick.lat,state.mapPick.lng,state.mapZoom);
-  var left=rect.width/2+(p.x-c.x), top=rect.height/2+(p.y-c.y);
-  if(left<-40||left>rect.width+40||top<-40||top>rect.height+40){
-    pin.hidden=true; return;
-  }
+  if(!pin) return;
+  /* Fixed at the exact centre, tip on the centre point, always visible
+     (including while tiles load and during pan/pinch). */
   pin.hidden=false;
-  pin.style.left=left+"px";
-  pin.style.top=top+"px";
-  pin.style.transform="translate(calc(-50% + "+(dx||0)+"px), calc(-100% + "+(dy||0)+"px))";
+  pin.style.left="50%";
+  pin.style.top="50%";
+  pin.style.transform="translate(-50%,-100%)";
 }
 function updateMapPickUi(){
   var L=t();
+  ensureMapState(); /* syncs mapPick to the map centre */
   var picked=document.getElementById("map-picked");
   var error=document.getElementById("map-error");
   var confirm=document.getElementById("map-confirm");
   if(!picked||!error||!confirm) return;
-  if(!state.mapPick){
-    picked.textContent=L.mapPickedNone;
-    error.hidden=true; confirm.disabled=true;
-    return;
-  }
-  picked.textContent=L.mapPicked(state.mapPick.lat.toFixed(5),state.mapPick.lng.toFixed(5));
-  var inside=inHongKong(state.mapPick.lat,state.mapPick.lng);
+  picked.textContent=L.mapPicked(state.mapCenter.lat.toFixed(5),
+    state.mapCenter.lng.toFixed(5));
+  var inside=inHongKong(state.mapCenter.lat,state.mapCenter.lng);
   error.hidden=inside;
   if(!inside) error.textContent=L.mapOutside;
   confirm.disabled=!inside;
@@ -2082,6 +2080,7 @@ function zoomMapTo(newZoom,px,py,rect){
   }
   state.mapZoom=newZoom;
   clampMapCenter();
+  syncMapPickToCenter();
   remountMap();
 }
 function initMapPicker(){
@@ -2096,11 +2095,10 @@ function initMapPicker(){
     return !!(ev.target&&ev.target.closest&&
       (ev.target.closest("a")||ev.target.closest("[data-action]")));
   }
-  /* Drop the pin at a client point. Works even while tiles are still
-     loading (mapStatus not ready): centre/zoom are already known, so
-     the pick, coordinates text and confirm button update at once.
-     Deduped so the pointer + touchend + click fallbacks for one
-     physical tap set the pick only once. */
+  /* Tap bonus: recentre the map on the tapped point (the pin stays at
+     the centre). No duration/long-press exclusion — any minimal-movement
+     tap counts. Deduped so pointer + touchend + click fallbacks for one
+     physical tap recentre only once; suppressed right after drag/pinch. */
   function dropPinAt(clientX,clientY){
     var now=Date.now();
     if(now<mapSuppressTapUntil) return false;
@@ -2108,10 +2106,11 @@ function initMapPicker(){
        Math.hypot(clientX-mapLastTap.x,clientY-mapLastTap.y)<24) return false;
     ensureMapState();
     var rect=wrap.getBoundingClientRect();
-    state.mapPick=mapPointToLatLng(clientX-rect.left,clientY-rect.top,rect);
+    state.mapCenter=mapPointToLatLng(clientX-rect.left,clientY-rect.top,rect);
+    clampMapCenter();
+    syncMapPickToCenter();
     mapLastTap={at:now,x:clientX,y:clientY};
-    positionMapPin();
-    updateMapPickUi();
+    remountMap(); /* re-renders tiles at new centre + pin/coords/confirm */
     return true;
   }
 
@@ -2131,8 +2130,6 @@ function initMapPicker(){
       mapGesture={type:"pinch",
         startDist:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),
         startMidX:(a.x+b.x)/2,startMidY:(a.y+b.y)/2,ratio:1,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2};
-      var pin=document.getElementById("map-pin");
-      if(pin) pin.hidden=true;
     }
   },true);
 
@@ -2147,7 +2144,14 @@ function initMapPicker(){
       if(Math.hypot(mapGesture.dx,mapGesture.dy)>MAP_TAP_MAX_PX) mapGesture.moved=true;
       if(mapGesture.moved&&el){
         el.style.transform="translate("+mapGesture.dx+"px,"+mapGesture.dy+"px)";
-        positionMapPin(mapGesture.dx,mapGesture.dy);
+        positionMapPin(); /* pin stays fixed at centre while map moves */
+        /* Live centre coordinates under the pin during the drag. */
+        var L=t(), pickedEl=document.getElementById("map-picked");
+        if(pickedEl&&state.mapCenter){
+          var cw=latLngToWorld(state.mapCenter.lat,state.mapCenter.lng,state.mapZoom);
+          var live=worldToLatLng(cw.x-mapGesture.dx,cw.y-mapGesture.dy,state.mapZoom);
+          pickedEl.textContent=L.mapPicked(live.lat.toFixed(5),live.lng.toFixed(5));
+        }
       }
     }else if(mapGesture.type==="pinch"){
       var ids=Object.keys(mapPointers);
@@ -2198,6 +2202,7 @@ function initMapPicker(){
     var c=latLngToWorld(state.mapCenter.lat,state.mapCenter.lng,state.mapZoom);
     state.mapCenter=worldToLatLng(c.x-gesture.dx,c.y-gesture.dy,state.mapZoom);
     clampMapCenter();
+    syncMapPickToCenter();
     remountMap();
   }
   wrap.addEventListener("pointerup",function(ev){
@@ -2285,8 +2290,9 @@ document.getElementById("app").addEventListener("click",function(ev){
   else if(action==="map-zoom-in"){ ensureMapState(); zoomMapTo(state.mapZoom+1); }
   else if(action==="map-zoom-out"){ ensureMapState(); zoomMapTo(state.mapZoom-1); }
   else if(action==="map-confirm"){
-    if(state.mapPick&&inHongKong(state.mapPick.lat,state.mapPick.lng)){
-      setPlace({lat:state.mapPick.lat,lng:state.mapPick.lng,source:"map",
+    ensureMapState(); /* mapPick := map centre */
+    if(state.mapCenter&&inHongKong(state.mapCenter.lat,state.mapCenter.lng)){
+      setPlace({lat:state.mapCenter.lat,lng:state.mapCenter.lng,source:"map",
         labelZh:T.zh.pickedOnMap,labelEn:T.en.pickedOnMap});
     }
   }
