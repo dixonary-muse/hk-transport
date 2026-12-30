@@ -1,4 +1,5 @@
 "use strict";
+var APP_VERSION="v20261230d"; /* build label; keep in sync with ?v= and sw CACHE */
 /* 最近公共交通工具搜尋（公開版）— fully client-side.
    Same Hong Kong open-data sources as the in-Muse version; every endpoint
    below was verified to send Access-Control-Allow-Origin: * so a public
@@ -101,7 +102,8 @@ var T = {
       ["電車","電車站會照列出車費同全線站名，但電車冇實時到站資料（官方冇提供），所以唔會有到站時間。"],
       ["語言同字體","右上角切換中文／English，站名、目的地、地圖標籤都會跟住轉。右下角小／中／大掣調整字體大小。"],
       ["加到主畫面（PWA）","iPhone Safari：分享掣 →「加入主畫面」；Android Chrome：選單 →「安裝應用程式」。之後由主畫面圖示開啟，全螢幕運行，開得更快。"],
-      ["資料限制","紅色小巴冇官方到站資料，只包括專線小巴；渡輪只有新渡輪同港九小輪有實時抵達時間，其餘顯示班次時間；電車冇實時資料。無資料嘅站照樣列出距離同步行時間。"]
+      ["資料限制","紅色小巴冇官方到站資料，只包括專線小巴；渡輪只有新渡輪同港九小輪有實時抵達時間，其餘顯示班次時間；電車冇實時資料。無資料嘅站照樣列出距離同步行時間。"],
+      ["版本","畫面右上角細字顯示而家載入緊嘅版本（例如 v20261230d）。更新之後如果版本號冇變，即係仲係舊版，完全關閉再重新開啟。"]
     ],
     searching:"搜尋緊附近車站同到站時間…", loadingStops:"載入緊全港站點資料（第一次會耐少少）…",
     searchFailed:"搜尋失敗，請檢查網絡後再試。", retry:"再試",
@@ -193,7 +195,8 @@ var T = {
       ["Trams","Tram stops show fares and full stop lists, but trams have no live arrival feed, so no arrival times are shown."],
       ["Language and font size","Switch 中文 / English at the top — stop names, destinations and map labels follow. Use the S/M/L control at the bottom-right to change font size."],
       ["Add to Home Screen (PWA)","iPhone Safari: Share → “Add to Home Screen”. Android Chrome: menu → “Install app”. Then launch from the home-screen icon, full-screen and faster."],
-      ["Data limits","Red minibuses have no official ETA feed (green minibuses only); only Sun Ferry and HK & Kowloon Ferry provide live vessel arrivals, other ferries show scheduled times; trams have no live data. Stops without data still show distance and walk time."]
+      ["Data limits","Red minibuses have no official ETA feed (green minibuses only); only Sun Ferry and HK & Kowloon Ferry provide live vessel arrivals, other ferries show scheduled times; trams have no live data. Stops without data still show distance and walk time."],
+      ["Version","The small label at the top-right shows the build currently loaded (for example v20261230d). If it does not change after an update, you are still on the old build — close the app fully and reopen it."]
     ],
     searching:"Searching nearby stops and arrival times…", loadingStops:"Loading Hong Kong stop data (first visit takes a little longer)…",
     searchFailed:"Search failed. Check your connection and try again.", retry:"Retry",
@@ -1455,7 +1458,7 @@ function render(){
       ((!place||state.fetching)?" disabled":"")+'>'+
       '<span style="display:inline-flex" class="'+(state.fetching?"spin":"")+'">'+icon("refresh",16)+'</span>'+
       '<span class="btn-label">'+esc(L.refresh)+'</span></button>'+
-    '</div></div>';
+    '</div><span class="app-version" title="'+(lang==="zh"?"版本":"Version")+'">'+APP_VERSION+'</span></div>';
 
   if(state.showHelp){
     html+='<section class="panel help-panel" role="dialog" aria-label="'+esc(L.helpTitle)+'">'+
