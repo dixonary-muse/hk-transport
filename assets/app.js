@@ -2422,10 +2422,28 @@ setInterval(function(){
   else checkLeaveNowVibration();
 },20000);
 
-/* PWA: register the service worker (app-shell cache; ETAs never cached). */
+/* PWA: register the service worker (app-shell cache; ETAs never cached).
+   Updates must apply without manual cache clearing: check for a new
+   worker on every load, and when an updated worker takes control of a
+   page that already had one, reload once so the new shell/assets show.
+   First install (no previous controller) never reloads, and a
+   sessionStorage flag guards against reload loops. */
 if("serviceWorker" in navigator&&window.isSecureContext){
+  var hadController=!!navigator.serviceWorker.controller;
+  var swReloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange",function(){
+    if(!hadController||swReloading) return;
+    try{
+      if(sessionStorage.getItem("hk-transport-sw-reloaded")==="1") return;
+      sessionStorage.setItem("hk-transport-sw-reloaded","1");
+    }catch(e){}
+    swReloading=true;
+    window.location.reload();
+  });
   window.addEventListener("load",function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){});
+    navigator.serviceWorker.register("sw.js").then(function(reg){
+      if(reg&&reg.update) reg.update().catch(function(){});
+    }).catch(function(){});
   });
 }
 
