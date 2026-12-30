@@ -8,7 +8,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 
 ## 功能 · Features
 
-- **自動定位**搜尋附近車站，亦可以撳「轉位置」喺地圖上面揀任何位置嚟搜尋
+- **自動定位**搜尋附近車站，亦可以撳「轉位置」拖動地圖，中央固定圖釘位置就係搜尋位置（撳地圖亦可跳去嗰度）
 - 涵蓋**巴士**（九巴／龍運、城巴、新大嶼山巴士）、**專線小巴**、**渡輪**、**港鐵十條重鐵綫**、**輕鐵**同**電車**
 - 每張卡顯示距離、步行時間、下三班到站時間（標明實時定班次，地鐵連月台）、趕唔趕得切提示
 - 卡頂有 **Google Maps 步行路線**掣，一撳即開
@@ -27,7 +27,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 - **字體大小**小／中／大切換，選擇會記住
 - **使用說明**：右上角「? 使用說明」掣開中英文說明，涵蓋所有功能同資料限制
 
-- **Auto-locates** and searches nearby stops; or tap "Change place" to pick any spot on the map
+- **Auto-locates** and searches nearby stops; or tap "Change place" and drag the map — the fixed centre pin marks the search place (tap the map to jump there)
 - Covers **buses** (KMB/LWB, Citybus, NLB), **green minibuses**, **ferries**, all **10 MTR heavy-rail lines**, **Light Rail** and **trams**
 - Each card shows distance, walking time, the next 3 arrivals (labelled live or scheduled; MTR includes platform), and a "can you catch it" hint
 - **Google Maps walking directions** button at the top of every card
