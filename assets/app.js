@@ -1905,6 +1905,13 @@ var MAP_MIN_ZOOM=10, MAP_MAX_ZOOM=17;
 var mapHandle=null, mapMountSeq=0;
 var mapAssetsState="idle", mapAssetsCallbacks=[], mapScriptEls=[];
 var mapPointers={}, mapGesture=null;
+/* iPhone tap robustness: a finger tap jitters more than a mouse click,
+   and iOS Safari may end a tap with pointercancel (or never deliver a
+   usable pointerup when pointer capture is involved), so taps are also
+   accepted via pointercancel, touchend and click fallbacks, deduped. */
+var MAP_TAP_MAX_PX=12;
+var mapLastTap={at:0,x:-9999,y:-9999};
+var mapSuppressTapUntil=0;
 
 function ensureMapState(){
   if(!state.mapCenter){
@@ -2085,11 +2092,36 @@ function initMapPicker(){
   updateMapPickUi();
   remountMap();
 
+  function isControlTarget(ev){
+    return !!(ev.target&&ev.target.closest&&
+      (ev.target.closest("a")||ev.target.closest("[data-action]")));
+  }
+  /* Drop the pin at a client point. Works even while tiles are still
+     loading (mapStatus not ready): centre/zoom are already known, so
+     the pick, coordinates text and confirm button update at once.
+     Deduped so the pointer + touchend + click fallbacks for one
+     physical tap set the pick only once. */
+  function dropPinAt(clientX,clientY){
+    var now=Date.now();
+    if(now<mapSuppressTapUntil) return false;
+    if(now-mapLastTap.at<700 &&
+       Math.hypot(clientX-mapLastTap.x,clientY-mapLastTap.y)<24) return false;
+    ensureMapState();
+    var rect=wrap.getBoundingClientRect();
+    state.mapPick=mapPointToLatLng(clientX-rect.left,clientY-rect.top,rect);
+    mapLastTap={at:now,x:clientX,y:clientY};
+    positionMapPin();
+    updateMapPickUi();
+    return true;
+  }
+
   wrap.addEventListener("pointerdown",function(ev){
-    if(ev.target.closest&&
-       (ev.target.closest("a")||ev.target.closest("[data-action]"))) return;
+    if(isControlTarget(ev)) return;
     ev.preventDefault(); ev.stopPropagation();
-    try{ wrap.setPointerCapture(ev.pointerId); }catch(e){}
+    /* No setPointerCapture: on iOS Safari capturing to the wrap (when
+       the actual target is the overlay/canvas) can swallow the
+       pointerup, so the tap never completed and no pin appeared.
+       Capture-phase listeners on the wrap receive the events anyway. */
     mapPointers[ev.pointerId]={x:ev.clientX,y:ev.clientY};
     var ids=Object.keys(mapPointers);
     if(ids.length===1){
@@ -2112,7 +2144,7 @@ function initMapPicker(){
     if(mapGesture.type==="pan"){
       mapGesture.dx=ev.clientX-mapGesture.startX;
       mapGesture.dy=ev.clientY-mapGesture.startY;
-      if(Math.hypot(mapGesture.dx,mapGesture.dy)>6) mapGesture.moved=true;
+      if(Math.hypot(mapGesture.dx,mapGesture.dy)>MAP_TAP_MAX_PX) mapGesture.moved=true;
       if(mapGesture.moved&&el){
         el.style.transform="translate("+mapGesture.dx+"px,"+mapGesture.dy+"px)";
         positionMapPin(mapGesture.dx,mapGesture.dy);
@@ -2141,6 +2173,7 @@ function initMapPicker(){
     if(mapGesture.type==="pinch"){
       var ratio=mapGesture.ratio;
       var midX=mapGesture.startMidX-rect.left, midY=mapGesture.startMidY-rect.top;
+      mapSuppressTapUntil=Date.now()+600; /* pinch must never drop a pin */
       mapGesture=Object.keys(mapPointers).length?{type:"ignore"}:null;
       if(cancelled||Math.abs(Math.log2(ratio))<0.25){ remountMap(); return; }
       zoomMapTo(state.mapZoom+Math.round(Math.log2(ratio)),midX,midY,rect);
@@ -2151,13 +2184,17 @@ function initMapPicker(){
       return;
     }
     var gesture=mapGesture; mapGesture=null;
-    if(cancelled){ remountMap(); return; }
-    if(!gesture.moved){
-      state.mapPick=mapPointToLatLng(ev.clientX-rect.left,ev.clientY-rect.top,rect);
-      positionMapPin();
-      updateMapPickUi();
+    gesture.dx=ev.clientX-gesture.startX;
+    gesture.dy=ev.clientY-gesture.startY;
+    var dist=Math.hypot(gesture.dx,gesture.dy);
+    if(!gesture.moved||dist<=MAP_TAP_MAX_PX){
+      /* A tap — including one iOS ended with pointercancel instead of
+         pointerup, which previously discarded the tap entirely. */
+      dropPinAt(ev.clientX,ev.clientY);
       return;
     }
+    mapSuppressTapUntil=Date.now()+600; /* drag: pan, no pin, no click tap */
+    if(cancelled){ remountMap(); return; }
     var c=latLngToWorld(state.mapCenter.lat,state.mapCenter.lng,state.mapZoom);
     state.mapCenter=worldToLatLng(c.x-gesture.dx,c.y-gesture.dy,state.mapZoom);
     clampMapCenter();
@@ -2169,6 +2206,40 @@ function initMapPicker(){
   },true);
   wrap.addEventListener("pointercancel",function(ev){
     endPointer(ev,true);
+  },true);
+
+  /* Touch fallback: if the pointer flow never completed (older iOS,
+     capture quirks), a single-finger touchend with minimal movement
+     still drops the pin. Multi-touch (pinch) never does. */
+  var touchStart=null;
+  wrap.addEventListener("touchstart",function(ev){
+    if(isControlTarget(ev)){ touchStart=null; return; }
+    touchStart=(ev.touches&&ev.touches.length===1)
+      ? {x:ev.touches[0].clientX,y:ev.touches[0].clientY} : null;
+    if(ev.touches&&ev.touches.length>1)
+      mapSuppressTapUntil=Date.now()+600;
+  },{capture:true,passive:true});
+  wrap.addEventListener("touchend",function(ev){
+    if(isControlTarget(ev)){ touchStart=null; return; }
+    var t=ev.changedTouches&&ev.changedTouches[0];
+    if(touchStart&&t&&(!ev.touches||ev.touches.length===0)&&
+       Math.hypot(t.clientX-touchStart.x,t.clientY-touchStart.y)<=MAP_TAP_MAX_PX){
+      dropPinAt(t.clientX,t.clientY);
+    }
+    touchStart=null;
+  },{capture:true,passive:true});
+  wrap.addEventListener("touchcancel",function(){ touchStart=null; },
+    {capture:true,passive:true});
+
+  /* Click fallback: last resort if neither pointer nor touch events
+     produced a tap. Deduped against the paths above and suppressed
+     right after a drag/pinch, so it cannot double-drop or pin after
+     panning. Zoom buttons/links keep their own behaviour. */
+  wrap.addEventListener("click",function(ev){
+    if(isControlTarget(ev)) return;
+    if(dropPinAt(ev.clientX,ev.clientY)){
+      ev.preventDefault(); ev.stopPropagation();
+    }
   },true);
   var lastWheelAt=0;
   wrap.addEventListener("wheel",function(ev){
