@@ -1,5 +1,5 @@
 "use strict";
-var APP_VERSION="v20261230e"; /* build label; keep in sync with ?v= and sw CACHE */
+var APP_VERSION="v20261231a"; /* build label; keep in sync with ?v= and sw CACHE */
 /* 最近公共交通工具搜尋（公開版）— fully client-side.
    Same Hong Kong open-data sources as the in-Muse version; every endpoint
    below was verified to send Access-Control-Allow-Origin: * so a public
@@ -90,7 +90,7 @@ var T = {
     helpSections:[
       ["定位同轉位置","一開 app 會自動用你目前位置搜尋附近車站。撳「轉位置」拖動地圖，中央圖釘位置就係搜尋位置（撳地圖亦可跳去嗰度），或者揀預設地區嚟搜尋；「重新定位」會再攞過 GPS 位置。"],
       ["篩選、排序同範圍","上面嘅掣可以篩選巴士／小巴／渡輪／地鐵／電車；排序可揀「最快到站」或者「最快步行到站」；範圍可揀 300 米至 2 公里。"],
-      ["車站卡","每張卡頂有「步行路線」掣，開 Google Maps 步行導航去嗰個站。卡上顯示距離、步行時間，同趕唔趕得切下一班（綠色趕得切、黃色比較趕、紅色趕唔切）。到站時間標明「實時」定「班次」：實時係營辦商即時資料，班次係時間表時間。"],
+      ["車站卡","每張卡標題右邊藍色步行圖示掣開 Google Maps 步行導航去嗰個站，旁邊係置頂同收藏圖示。卡上顯示距離、步行時間，同趕唔趕得切下一班（綠色趕得切、黃色比較趕、紅色趕唔切）。到站時間標明「實時」定「班次」：實時係營辦商即時資料，班次係時間表時間。"],
       ["全線車站","撳任何路線行會展開全線車站，編號列出，你而家喺邊個站會標明「你喺呢站」；再撳收起。無到站資料嘅路線會合併成一行，撳個別路線一樣睇到全線站。"],
       ["我的最愛","撳車站或者路線旁邊嘅星星加入最愛，置頂顯示並保持實時更新，唔喺搜尋範圍入面都會照顯示。再撳星星取消。收藏儲喺部機，唔會上傳。"],
       ["置頂車站","撳車站卡上面嘅「置頂」掣，之後只要呢個站出現喺搜尋結果入面，就會喺「已置頂車站」區排喺最前，喺「我的最愛」同其他結果上面（唔受排序影響，多個置頂站按置頂先後排，最新置頂排第一）；再撳一次取消置頂，返返正常位置。同「我的最愛」唔同：置頂唔會令範圍外或者篩選走咗嘅站出現，只係改變結果次序。置頂儲喺部機。"],
@@ -103,7 +103,7 @@ var T = {
       ["語言同字體","右上角切換中文／English，站名、目的地、地圖標籤都會跟住轉。右下角小／中／大掣調整字體大小。"],
       ["加到主畫面（PWA）","iPhone Safari：分享掣 →「加入主畫面」；Android Chrome：選單 →「安裝應用程式」。之後由主畫面圖示開啟，全螢幕運行，開得更快。"],
       ["資料限制","紅色小巴冇官方到站資料，只包括專線小巴；渡輪只有新渡輪同港九小輪有實時抵達時間，其餘顯示班次時間；電車冇實時資料。無資料嘅站照樣列出距離同步行時間。"],
-      ["版本","畫面右上角細字顯示而家載入緊嘅版本（例如 v20261230e）。更新之後如果版本號冇變，即係仲係舊版，完全關閉再重新開啟。"]
+      ["版本","畫面右上角細字顯示而家載入緊嘅版本（例如 v20261231a）。更新之後如果版本號冇變，即係仲係舊版，完全關閉再重新開啟。"]
     ],
     searching:"搜尋緊附近車站同到站時間…", loadingStops:"載入緊全港站點資料（第一次會耐少少）…",
     searchFailed:"搜尋失敗，請檢查網絡後再試。", retry:"再試",
@@ -183,7 +183,7 @@ var T = {
     helpSections:[
       ["Location and changing place","The app searches around your current location when it opens. Tap “Change place” and drag the map — the centre pin marks the search place (tap to jump there) — or choose a preset area; “Re-locate” fetches a fresh GPS fix."],
       ["Filters, sorting and radius","Filter by bus / minibus / ferry / MTR / tram, sort by fastest arrival or fastest walk, and set the search radius from 300 m to 2 km."],
-      ["Stop cards","The “Walking directions” button at the top of each card opens Google Maps walking navigation to that stop. Cards show distance, walk time, and whether you can catch the next departure (green = can catch, amber = tight, red = miss). Arrivals are labelled “Live” (real-time operator data) or “Scheduled” (timetable)."],
+      ["Stop cards","The blue walking icon at the right of each card header opens Google Maps walking navigation to that stop, beside the pin and favourite icons. Cards show distance, walk time, and whether you can catch the next departure (green = can catch, amber = tight, red = miss). Arrivals are labelled “Live” (real-time operator data) or “Scheduled” (timetable)."],
       ["Full stop list","Tap any route row to expand its full numbered stop list, with your stop marked “You are here”; tap again to collapse. Routes with no arrival data are grouped into one row — tapping one still shows its stops."],
       ["Favourites","Tap the star beside a stop or route to pin it at the top with live ETAs, even outside the search radius. Tap the star again to unpin. Favourites are stored on your device only."],
       ["Pinned stops","Tap “Pin” on a stop card and, whenever that stop appears in the search results, it is shown in a “Pinned stops” section at the very top, above Favourites and all other results, regardless of sorting (multiple pinned stops keep pin order, most recently pinned first). Tap again to unpin and it returns to its normal position. Unlike Favourites, pinning never makes a stop outside the radius or filtered out appear — it only reorders results. Pins are stored on your device."],
@@ -196,7 +196,7 @@ var T = {
       ["Language and font size","Switch 中文 / English at the top — stop names, destinations and map labels follow. Use the S/M/L control at the bottom-right to change font size."],
       ["Add to Home Screen (PWA)","iPhone Safari: Share → “Add to Home Screen”. Android Chrome: menu → “Install app”. Then launch from the home-screen icon, full-screen and faster."],
       ["Data limits","Red minibuses have no official ETA feed (green minibuses only); only Sun Ferry and HK & Kowloon Ferry provide live vessel arrivals, other ferries show scheduled times; trams have no live data. Stops without data still show distance and walk time."],
-      ["Version","The small label at the top-right shows the build currently loaded (for example v20261230e). If it does not change after an update, you are still on the old build — close the app fully and reopen it."]
+      ["Version","The small label at the top-right shows the build currently loaded (for example v20261231a). If it does not change after an update, you are still on the old build — close the app fully and reopen it."]
     ],
     searching:"Searching nearby stops and arrival times…", loadingStops:"Loading Hong Kong stop data (first visit takes a little longer)…",
     searchFailed:"Search failed. Check your connection and try again.", retry:"Retry",
@@ -1068,8 +1068,7 @@ function pinBtnHtml(cardId){
     '" data-action="pin-stop" data-key="'+esc(cardId)+'" aria-pressed="'+active+
     '" aria-label="'+esc(active?L.pinRemove:L.pinAdd)+'" title="'+
     esc(active?L.pinRemove:L.pinAdd)+'">'+
-    '<span style="display:inline-flex">'+icon("thumbtack",14)+'</span>'+
-    esc(L.pinStop)+'</button>';
+    '<span style="display:inline-flex">'+icon("thumbtack",16)+'</span></button>';
 }
 function isFavRoute(key){ return !!state.favourites.routes[key]; }
 function starBtnHtml(action,key,active){
@@ -1216,29 +1215,26 @@ function routeLineHtml(route,card){
   var href = lang==="zh" ? route.hrefZh : route.hrefEn;
   var onlyArriving = route.etas.length>0 && route.etas.every(function(e){return !e.boardable;});
   var key=routeKey(cardId,route), open=!!state.expandedRoutes[key];
+  var leave=leaveInInfo(route,card.walkMin,state.nowMs);
+  var endedNote=serviceEndedNote(route);
   var html='<li class="route-row" data-action="route-stops" data-key="'+esc(key)+
     '" role="button" tabindex="0" aria-expanded="'+open+'" title="'+esc(L.tapForStops)+'">'+
     '<span class="route-chip" style="background-color:'+esc(chipColor)+'">'+esc(label)+'</span>'+
-    '<div class="route-body"><p class="dest">'+
+    '<div class="route-body"><p class="dest"><span class="dest-main">'+
     esc(onlyArriving ? L.arrivingHere : L.to+" "+dest)+
     '<span class="op">'+esc((OPERATORS[route.co]||{})[lang]||route.co)+'</span>'+
     (route.fare!=null?'<span class="fare">'+esc(L.fare(route.fare.toFixed(1)))+'</span>':"")+
     (isLastBus(route,state.nowMs)?'<span class="last-bus">'+esc(L.lastBus)+'</span>':"")+
+    (route.destMatch?'<span class="dest-match">'+
+      esc((lang==="zh"?route.destMatch.zh:route.destMatch.en)+" · "+
+        L.stopsAway(route.destMatch.stopsAway))+'</span>':"")+
+    (endedNote?'<span class="service-ended">'+esc(endedNote)+'</span>':"")+
     '<span class="stops-toggle">'+esc(open?L.hideStops:L.allStops((route.allStops||[]).length))+
     '<span style="display:inline-flex;'+(open?"transform:rotate(180deg)":"")+'">'+icon("chevron",13)+'</span></span>'+
-    starBtnHtml("fav-route",key,isFavRoute(key))+'</p>';
-  var meta=[];
-  var leave=leaveInInfo(route,card.walkMin,state.nowMs);
-  if(leave)
-    meta.push('<span class="leave-in'+(leave.leaveIn<=0?" now":"")+'">'+
-      esc(leave.leaveIn<=0?L.leaveNow:L.leaveIn(leave.leaveIn))+'</span>');
-  if(route.destMatch)
-    meta.push('<span class="dest-match">'+
-      esc((lang==="zh"?route.destMatch.zh:route.destMatch.en)+" · "+
-        L.stopsAway(route.destMatch.stopsAway))+'</span>');
-  var endedNote=serviceEndedNote(route);
-  if(endedNote) meta.push('<span class="service-ended">'+esc(endedNote)+'</span>');
-  if(meta.length) html+='<p class="route-meta">'+meta.join("")+'</p>';
+    '</span><span class="route-actions">'+
+    (leave?'<span class="leave-in'+(leave.leaveIn<=0?" now":"")+'">'+
+      esc(leave.leaveIn<=0?L.leaveNow:L.leaveIn(leave.leaveIn))+'</span>':"")+
+    starBtnHtml("fav-route",key,isFavRoute(key))+'</span></p>';
   if(route.etas.length===0){
     html+='<p class="nodata">'+esc(route.co==="tram"?L.tramNoLive:L.noData);
     if(href) html+=' <a href="'+esc(href)+'" target="_blank" rel="noreferrer">'+esc(L.details)+'</a>';
@@ -1334,13 +1330,22 @@ function cardHtml(card){
     "&destination="+card.lat+","+card.lng+"&travelmode=walking"+
     "&hl="+(lang==="zh"?"zh-HK":"en");
   var html='<li class="card" data-card-id="'+esc(card.id)+'">'+
-    '<a class="walk-btn" href="'+esc(directionsUrl)+'" target="_blank" rel="noreferrer" aria-label="'+
-      esc(L.directions+": "+name)+'">'+icon("navigation",18)+esc(L.directions)+'</a>'+
-    '<div class="card-head"><div class="card-main"><div class="badges">';
+    '<div class="card-head"><div class="badges">';
   card.modes.forEach(function(mode){
     html+='<span class="badge" style="background-color:'+MODE_COLOR[mode]+'">'+
       icon(mode,13)+esc(modeLabel(mode,operators))+'</span>';
   });
+  html+='</div><h3>'+esc(name)+'</h3>'+
+    '<a class="walk-icon-btn" href="'+esc(directionsUrl)+'" target="_blank" rel="noreferrer" aria-label="'+
+      esc(L.directions+": "+name)+'" title="'+esc(L.directions)+'">'+icon("footprints",18)+'</a>'+
+    pinBtnHtml(card.id)+starBtnHtml("fav-stop",card.id,isFavStop(card.id))+'</div>';
+  html+='<p class="card-sub"><span>'+esc(L.distance(fmtDistance(card.distanceM)))+'</span>'+
+    '<span class="sub-sep">·</span><span>'+esc(card.walkReal?L.walkReal(card.walkMin):L.walkApprox(card.walkMin))+'</span>';
+  if(catchBadge)
+    html+='<span class="catch" style="background-color:'+catchBadge.bg+';color:'+catchBadge.fg+'">'+
+      esc(catchBadge.label)+'</span>';
+  if(firstCatchable)
+    html+='<span class="first-catchable">'+esc(L.firstCatchable(firstCatchable))+'</span>';
   if(isFavStop(card.id))
     html+='<span class="badge badge-fav">★ '+esc(L.favouriteBadge)+'</span>';
   if(isPinnedStop(card.id))
@@ -1349,20 +1354,11 @@ function cardHtml(card){
     html+='<span class="badge badge-beyond">'+
       esc(card.modes.indexOf("ferry")>=0?L.beyondPier:L.beyondStation)+'</span>';
   }
-  html+='</div><h3>'+esc(name)+starBtnHtml("fav-stop",card.id,isFavStop(card.id))+
-    pinBtnHtml(card.id)+'</h3>';
-  if(otherName && otherName!==name) html+='<p class="other-name">'+esc(otherName)+'</p>';
-  html+='<p class="operators">'+esc(operators.map(function(co){
-      return (OPERATORS[co]||{})[lang]||co; }).join(" · "))+'</p></div>';
-  html+='<div class="card-side"><p class="walk">'+icon("footprints",16)+
-    esc(card.walkReal?L.walkReal(card.walkMin):L.walkApprox(card.walkMin))+'</p>'+
-    '<p class="dist">'+esc(L.distance(fmtDistance(card.distanceM)))+'</p>';
-  if(catchBadge)
-    html+='<span class="catch" style="background-color:'+catchBadge.bg+';color:'+catchBadge.fg+'">'+
-      esc(catchBadge.label)+'</span>';
-  if(firstCatchable)
-    html+='<p class="first-catchable">'+esc(L.firstCatchable(firstCatchable))+'</p>';
-  html+='</div></div><ul class="routes">';
+  html+='<span class="operators">'+esc(operators.map(function(co){
+      return (OPERATORS[co]||{})[lang]||co; }).join(" · "))+'</span>';
+  if(otherName && otherName!==name)
+    html+='<span class="other-name">'+esc(otherName)+'</span>';
+  html+='</p><ul class="routes">';
   visibleRoutes.forEach(function(route){ html+=routeLineHtml(route,card); });
   if(noDataRoutes.length>0) html+=noDataGroupHtml(noDataRoutes,card);
   html+='</ul>';
