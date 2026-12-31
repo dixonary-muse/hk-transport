@@ -11,7 +11,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 - **自動定位**搜尋附近車站，亦可以撳「轉位置」拖動地圖，中央固定圖釘位置就係搜尋位置（撳地圖亦可跳去嗰度）
 - 涵蓋**巴士**（九巴／龍運、城巴、新大嶼山巴士）、**專線小巴**、**渡輪**、**港鐵十條重鐵綫**、**輕鐵**同**電車**
 - 每張卡顯示距離、步行時間、下三班到站時間（標明實時定班次，地鐵連月台）、趕唔趕得切提示
-- 卡頂有 **Google Maps 步行路線**掣，一撳即開
+- 卡標題右邊藍色步行圖示掣，一撳即開 **Google Maps 步行路線**（旁邊係置頂／收藏圖示）；結果卡為緊湊版面，資料不減
 - 撳路線行展開**全線車站**（編號列出，標明「你喺呢站」）；無到站資料嘅路線會合併成一行，撳個別路線一樣睇到全線站
 - **⭐ 我的最愛**：星星收藏車站或者個別路線，置頂顯示並保持實時更新，唔喺搜尋範圍入面都會照顯示；收藏儲喺部機（localStorage）
 - **📌 置頂車站**：撳車站卡上面嘅「置頂」掣，之後只要呢個站出現喺搜尋結果入面就會喺「已置頂車站」區排最前，喺「我的最愛」上面（唔受排序影響，多個置頂按置頂先後排，最新置頂排第一），再撳取消；同最愛唔同，置頂唔會令範圍外／篩選走咗嘅站出現，只改變次序；儲喺部機（localStorage）
@@ -30,7 +30,7 @@ A Hong Kong transport app that locates you on open and finds nearby bus, green m
 - **Auto-locates** and searches nearby stops; or tap "Change place" and drag the map — the fixed centre pin marks the search place (tap the map to jump there)
 - Covers **buses** (KMB/LWB, Citybus, NLB), **green minibuses**, **ferries**, all **10 MTR heavy-rail lines**, **Light Rail** and **trams**
 - Each card shows distance, walking time, the next 3 arrivals (labelled live or scheduled; MTR includes platform), and a "can you catch it" hint
-- **Google Maps walking directions** button at the top of every card
+- Blue walking-icon button at the right of every card header opens **Google Maps walking directions** (pin/favourite icons beside it); compact result cards, same information
 - Tap a route row to expand its **full stop list** (numbered, current stop marked "You are here"); routes with no arrival data are grouped into one row, and tapping one still shows its stops
 - **⭐ Favourites**: star a stop or an individual route to pin it at the top with live ETAs, even when it is outside the search radius; stored on your device (localStorage)
 - **📌 Pinned stops**: tap “Pin” on a stop card and, whenever that stop appears in the search results, it is shown in a “Pinned stops” section at the very top, above Favourites, regardless of sorting (multiple pins keep pin order, most recently pinned first); tap again to unpin. Unlike Favourites, pinning never makes an out-of-radius or filtered-out stop appear — it only reorders results; stored on your device (localStorage)
