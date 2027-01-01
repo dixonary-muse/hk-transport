@@ -1,5 +1,5 @@
 "use strict";
-var APP_VERSION="v20261231a"; /* build label; keep in sync with ?v= and sw CACHE */
+var APP_VERSION="v20270101a"; /* build label; keep in sync with ?v= and sw CACHE */
 /* 最近公共交通工具搜尋（公開版）— fully client-side.
    Same Hong Kong open-data sources as the in-Muse version; every endpoint
    below was verified to send Access-Control-Allow-Origin: * so a public
@@ -100,10 +100,10 @@ var T = {
       ["地圖檢視","「列表／地圖」切換：地圖用唔同顏色圖釘顯示附近車站，撳圖釘會顯示站名，再撳「睇呢個站」跳返去嗰張卡。地圖標籤跟隨中英文。"],
       ["步行時間","標明「實際路線」嘅步行時間係按真實街道路線計算；無標明嘅係按直線距離估算，實際入站可能耐啲。"],
       ["電車","電車站會照列出車費同全線站名，但電車冇實時到站資料（官方冇提供），所以唔會有到站時間。"],
-      ["語言同字體","右上角切換中文／English，站名、目的地、地圖標籤都會跟住轉。右下角小／中／大掣調整字體大小。"],
+      ["語言同字體","右上角切換中文／English，站名、目的地、地圖標籤都會跟住轉。右下角小／中／大掣調整字體大小。語言同字體選擇會同其他 Dixonary GitHub 小工具共用。"],
       ["加到主畫面（PWA）","iPhone Safari：分享掣 →「加入主畫面」；Android Chrome：選單 →「安裝應用程式」。之後由主畫面圖示開啟，全螢幕運行，開得更快。"],
       ["資料限制","紅色小巴冇官方到站資料，只包括專線小巴；渡輪只有新渡輪同港九小輪有實時抵達時間，其餘顯示班次時間；電車冇實時資料。無資料嘅站照樣列出距離同步行時間。"],
-      ["版本","畫面右上角細字顯示而家載入緊嘅版本（例如 v20261231a）。更新之後如果版本號冇變，即係仲係舊版，完全關閉再重新開啟。"]
+      ["版本","畫面右上角細字顯示而家載入緊嘅版本（例如 v20270101a）。更新之後如果版本號冇變，即係仲係舊版，完全關閉再重新開啟。"]
     ],
     searching:"搜尋緊附近車站同到站時間…", loadingStops:"載入緊全港站點資料（第一次會耐少少）…",
     searchFailed:"搜尋失敗，請檢查網絡後再試。", retry:"再試",
@@ -193,10 +193,10 @@ var T = {
       ["Map view","Switch between List and Map: nearby stops appear as colour-coded pins. Tap a pin for the stop name, then “View this stop” to jump to its card. Map labels follow the chosen language."],
       ["Walk times","Walk times labelled “real route” follow actual streets; unlabelled ones are straight-line estimates, and getting to the platform may take longer."],
       ["Trams","Tram stops show fares and full stop lists, but trams have no live arrival feed, so no arrival times are shown."],
-      ["Language and font size","Switch 中文 / English at the top — stop names, destinations and map labels follow. Use the S/M/L control at the bottom-right to change font size."],
+      ["Language and font size","Switch 中文 / English at the top — stop names, destinations and map labels follow. Use the S/M/L control at the bottom-right to change font size. Language and font-size choices are shared with the other Dixonary GitHub mini apps."],
       ["Add to Home Screen (PWA)","iPhone Safari: Share → “Add to Home Screen”. Android Chrome: menu → “Install app”. Then launch from the home-screen icon, full-screen and faster."],
       ["Data limits","Red minibuses have no official ETA feed (green minibuses only); only Sun Ferry and HK & Kowloon Ferry provide live vessel arrivals, other ferries show scheduled times; trams have no live data. Stops without data still show distance and walk time."],
-      ["Version","The small label at the top-right shows the build currently loaded (for example v20261231a). If it does not change after an update, you are still on the old build — close the app fully and reopen it."]
+      ["Version","The small label at the top-right shows the build currently loaded (for example v20270101a). If it does not change after an update, you are still on the old build — close the app fully and reopen it."]
     ],
     searching:"Searching nearby stops and arrival times…", loadingStops:"Loading Hong Kong stop data (first visit takes a little longer)…",
     searchFailed:"Search failed. Check your connection and try again.", retry:"Retry",
@@ -1040,7 +1040,7 @@ function savePinnedStops(){
   storageSet("hk-transport-pinned-stops",JSON.stringify(state.pinnedStops));
 }
 var state={
-  lang: storageGet("hk-transport-lang")==="en" ? "en" : "zh",
+  lang: (function(){ var shared=storageGet("dixonary-lang"); var resolved=(shared==="en"||shared==="zh") ? shared : (storageGet("hk-transport-lang")==="en" ? "en" : "zh"); storageSet("dixonary-lang",resolved); return resolved; })(),
   sort:"arrival", radiusM:800, modeFilter:"all",
   place:null, locateState:"locating", locateErrorCode:null, locatingPending:false,
   showPlacePanel:false,
@@ -2265,6 +2265,7 @@ document.getElementById("app").addEventListener("click",function(ev){
   var action=btn.getAttribute("data-action");
   if(action==="lang"){
     state.lang=btn.getAttribute("data-lang");
+    storageSet("dixonary-lang",state.lang);
     storageSet("hk-transport-lang",state.lang);
     render();
   }else if(action==="help"){ state.showHelp=!state.showHelp; render(); }
@@ -2464,7 +2465,11 @@ locate();
     return size;
   }
   var saved=null;
-  try{ saved=localStorage.getItem(KEY); }catch(e){}
+  try{
+    var shared={s:"small",m:"medium",l:"large"}[localStorage.getItem("dixonary-font-size")];
+    saved=shared || localStorage.getItem(KEY) || "medium";
+    localStorage.setItem("dixonary-font-size",{small:"s",medium:"m",large:"l"}[saved] || "m");
+  }catch(e){}
   var control=document.createElement("div");
   control.className="font-size-control";
   control.setAttribute("role","group");
@@ -2478,7 +2483,10 @@ locate();
     b.setAttribute("aria-label","字體"+item[1]+" Font size "+item[2].toLowerCase());
     b.addEventListener("click",function(){
       apply(item[0]);
-      try{ localStorage.setItem(KEY,item[0]); }catch(e){}
+      try{
+        localStorage.setItem("dixonary-font-size",{small:"s",medium:"m",large:"l"}[item[0]]);
+        localStorage.setItem(KEY,item[0]);
+      }catch(e){}
     });
     control.appendChild(b);
   });
